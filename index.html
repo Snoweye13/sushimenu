@@ -2,10 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Суши-бар — Меню</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
+  html { overflow-x: hidden; }
+  body { max-width: 100%; overflow-x: clip; }
   :root {
     --bg: #FAFAF7;
     --card: #FFFFFF;
@@ -17,6 +19,20 @@
     --gold-soft: #F5F0E6;
     --border: #E8E6E0;
   }
+
+  body.dark {
+    --bg: #141210;
+    --card: #1E1B18;
+    --text: #F0EDE8;
+    --text-light: #8A8278;
+    --accent: #D4564A;
+    --accent-soft: #2E1A18;
+    --gold: #C9A86A;
+    --gold-soft: #221C12;
+    --border: #2E2A26;
+  }
+
+  body { transition: background 0.3s ease, color 0.3s ease; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: var(--bg); color: var(--text); font-family: 'Noto Sans', sans-serif; font-weight: 400; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 
@@ -29,18 +45,89 @@
   .hero-sub { font-size: 16px; color: var(--text-light); font-weight: 300; letter-spacing: 1px; animation: fadeDown 0.8s ease 0.2s both; }
   .divider-line { width: 60px; height: 1px; background: var(--gold); margin: 40px auto; animation: scaleX 0.6s ease 0.4s both; }
 
-  .menu-container { max-width: 900px; margin: 0 auto; padding: 0 24px 100px; }
+  .order-date {
+    text-align: center;
+    animation: fadeDown 0.8s ease 0.3s both;
+  }
+  .order-date-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 10px 24px;
+    border: 1px solid var(--accent);
+    border-left: none;
+    border-right: none;
+    position: relative;
+  }
+  .order-date-inner::before,
+  .order-date-inner::after {
+    content: '◆';
+    font-size: 6px;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
   .category { margin-bottom: 64px; animation: fadeUp 0.7s ease both; }
   .category:nth-child(1) { animation-delay: 0.3s; }
   .category:nth-child(2) { animation-delay: 0.45s; }
   .category:nth-child(3) { animation-delay: 0.6s; }
-  .category-header { display: flex; align-items: center; gap: 20px; margin-bottom: 28px; }
-  .category-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
-  .cat-philadelphia .category-icon { background: linear-gradient(135deg,#FFE8E5,#FFF0EE); }
-  .cat-maki .category-icon { background: linear-gradient(135deg,#E5F2E8,#F0FFF3); }
-  .cat-gunkan .category-icon { background: linear-gradient(135deg,#FFF3E0,#FFF8F0); }
-  .category-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; line-height: 1.2; }
-  .category-title small { display: block; font-family: 'Noto Sans', sans-serif; font-size: 12px; font-weight: 500; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 28px;
+    margin-top: 8px;
+  }
+
+  .category-header::before {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border));
+    margin-right: 20px;
+  }
+
+  .category-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent, var(--border));
+    margin-left: 20px;
+  }
+
+  .category-header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .category-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  .category-title small {
+    display: block;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
 
   .menu-items { display: flex; flex-direction: column; }
   .menu-item-wrap { border-bottom: 1px solid var(--border); }
@@ -50,14 +137,165 @@
   .menu-item:hover { opacity: 0.65; }
   .menu-item-wrap.open .menu-item { opacity: 1; }
 
-  .item-illustration { width: 56px; height: 56px; border-radius: 50%; background: var(--gold-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+  .item-illustration { width: 56px; height: 56px; border-radius: 50%; background: var(--gold-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transform: scale(1) rotate(0deg); transform-origin: left center; transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); will-change: transform; }
+  .item-illustration img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
   .item-illustration svg { width: 44px; height: 44px; }
-  .item-info { min-width: 0; }
+  .item-info { min-width: 0; transition: margin-left 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); }
+  .menu-item-wrap.open .item-illustration { transform: scale(1.5) rotate(-4deg); }
+  .menu-item-wrap.open .item-info { margin-left: 28px; }
   .item-name { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .item-tag { font-family: 'Noto Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
   .tag-popular { background: var(--accent-soft); color: var(--accent); }
   .tag-new { background: #E5F2E8; color: #3B8A4F; }
   .tag-spicy { background: #FFF3E0; color: #D4790A; }
+  .tag-vegan { background: #E8F5E2; color: #3A7A28; }
+
+  body.dark .tag-new { background: #1A2E1A; color: #7DC46A; }
+  body.dark .tag-spicy { background: #2E1E0A; color: #E09040; }
+  body.dark .tag-vegan { background: #182A14; color: #7DC46A; }
+
+  .section-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 12px 0 14px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: scroll;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--bg);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-x;
+    pointer-events: auto;
+  }
+  .section-nav::-webkit-scrollbar { display: none; }
+  .section-nav.scrolled {
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    border-bottom-color: transparent;
+  }
+  .menu-container { max-width: 900px; margin: 0 auto; padding: 24px 24px 100px; }
+
+  .section-nav-btn {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px 20px;
+    position: relative;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+    flex-shrink: 0;
+  }
+  .section-nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .section-nav-btn:hover { color: var(--text); }
+  .section-nav-btn.active { color: var(--gold); }
+  .section-nav-btn.active::after { width: 60%; }
+
+  .section-nav-sep {
+    color: var(--border);
+    font-size: 16px;
+    align-self: center;
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    padding: 0 0 36px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .filter-btn {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 0;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .filter-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .filter-btn:hover::after,
+  .filter-btn.active::after { width: 100%; }
+
+  .filter-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.8;
+    transition: opacity 0.25s;
+  }
+
+  .filter-btn.active {
+    border-color: var(--gold);
+    color: var(--text);
+    background: transparent;
+  }
+  .filter-btn.active .filter-kanji { opacity: 1; }
+
+  .filter-btn:hover:not(.active) {
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .filter-btn:hover:not(.active) .filter-kanji { opacity: 1; }
+
+  .menu-item-wrap.hidden { display: none; }
+
+  .theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 100px;
+    color: var(--text-light);
+    font-size: 16px;
+    line-height: 1;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+  }
+  .theme-toggle:hover { color: var(--text); }
+
+  .bar-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; flex-shrink: 0; }
   .item-desc { font-size: 14px; color: var(--text-light); font-weight: 300; line-height: 1.5; }
   .item-meta { margin-top: 5px; font-size: 12px; color: var(--text-light); opacity: 0.7; }
   .item-price { text-align: right; flex-shrink: 0; }
@@ -68,8 +306,32 @@
   .item-chevron svg { transition: transform 0.3s ease; }
   .menu-item-wrap.open .item-chevron svg { transform: rotate(180deg); }
 
-  .item-detail { overflow: hidden; max-height: 0; transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease; opacity: 0; }
-  .menu-item-wrap.open .item-detail { max-height: 600px; opacity: 1; }
+  .item-detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity    0.38s ease 0.07s,
+      transform  0.38s cubic-bezier(0.34, 1.2, 0.64, 1) 0.05s;
+  }
+  .item-detail > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .menu-item-wrap.open {
+    overflow: visible;
+  }
+  .menu-item-wrap.open .item-detail {
+    overflow: visible;
+    clip-path: inset(-100px -100vw 0 -100vw);
+  }
+  .menu-item-wrap.open .item-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+  }
 
   .detail-inner { padding: 0 0 24px 76px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .detail-section-title { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; }
@@ -81,7 +343,7 @@
   .detail-allergens { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .allergen-tag { font-size: 11px; padding: 3px 10px; border-radius: 100px; border: 1px solid var(--border); color: var(--text-light); }
 
-  .menu-footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border); margin-top: 20px; }
+  .menu-footer { text-align: center; padding: 48px 24px 96px; border-top: 1px solid var(--border); margin-top: 20px; }
   .footer-kanji { font-family: 'Noto Serif JP', serif; font-size: 28px; color: var(--gold); margin-bottom: 16px; letter-spacing: 12px; }
   .footer-highlight { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
   .footer-text { font-size: 13px; color: var(--text-light); font-weight: 300; line-height: 1.8; }
@@ -95,18 +357,18 @@
   .tag-unavailable { background: #EFEFEF; color: #999; }
 
   .lang-switcher {
-    position: absolute;
-    top: 20px;
-    right: 24px;
-    z-index: 10;
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 100px;
     padding: 4px;
     display: flex;
     align-items: center;
-    gap: 0;
-    box-shadow: 0 2px 12px rgba(44,44,44,0.08);
+    box-shadow: 0 4px 24px rgba(44,44,44,0.14);
   }
 
   .lang-slider-track {
@@ -163,10 +425,652 @@
   @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
   @keyframes scaleX { from { transform:scaleX(0); } to { transform:scaleX(1); } }
 
+  #sakura-canvas {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    opacity: 1; transition: opacity 1.2s ease;
+  }
+  #sakura-canvas.done { opacity: 0; }
+
+  .item-illustration {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .item-illustration::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+    opacity: 0;
+    filter: blur(10px);
+    transition: opacity 0.5s ease;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .menu-item-wrap.open .item-illustration::after {
+    opacity: 0.45;
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.35; transform: scale(1);   }
+    50%       { opacity: 0.6;  transform: scale(1.15); }
+  }
+
+  .menu-item:hover .item-illustration { transform: scale(1.12) rotate(-3deg); }
+  .menu-item-wrap.open .menu-item:hover .item-illustration { transform: scale(1.5) rotate(-4deg); }
+  .menu-item-wrap.unavailable .item-illustration { pointer-events: none; }
+
+  .item-detail {
+    position: relative;
+  }
+  .item-detail::before,
+  .item-detail::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: 0;
+  }
+  .item-detail::before {
+    width: 320px; height: 180px;
+    left: -60px; top: -10px;
+    background: radial-gradient(ellipse, rgba(184,150,90,0.28) 0%, transparent 65%);
+    filter: blur(36px);
+    animation: blobDrift1 5s ease-in-out infinite;
+  }
+  .item-detail::after {
+    width: 240px; height: 160px;
+    right: -40px; bottom: -10px;
+    background: radial-gradient(ellipse, rgba(196,70,58,0.18) 0%, transparent 65%);
+    filter: blur(40px);
+    animation: blobDrift2 6s ease-in-out infinite;
+  }
+  .menu-item-wrap.open .item-detail::before,
+  .menu-item-wrap.open .item-detail::after {
+    opacity: 1;
+  }
+  @keyframes blobDrift1 {
+    0%, 100% { transform: translate(0px,   0px)  scale(1);    }
+    33%       { transform: translate(18px,  8px)  scale(1.08); }
+    66%       { transform: translate(-8px, 14px)  scale(0.95); }
+  }
+  @keyframes blobDrift2 {
+    0%, 100% { transform: translate(0px,   0px)   scale(1);    }
+    40%       { transform: translate(-14px,-10px)  scale(1.1);  }
+    70%       { transform: translate(10px,   6px)  scale(0.92); }
+  }
+  .detail-inner { position: relative; z-index: 1; }
+
+  .detail-inner {
+    animation: none;
+  }
+  .menu-item-wrap.open .detail-inner > * {
+    animation: detailFadeUp 0.4s ease both;
+  }
+  .menu-item-wrap.open .detail-inner > *:nth-child(1) { animation-delay: 0.15s; }
+  .menu-item-wrap.open .detail-inner > *:nth-child(2) { animation-delay: 0.22s; }
+  @keyframes detailFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .sets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .set-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+  }
+  .set-card:hover { border-color: var(--gold); }
+
+  .set-card-premium {
+    border-color: rgba(184,150,90,0.35);
+  }
+  .set-card-premium::before {
+    content: '御';
+    position: absolute;
+    right: -10px; top: -10px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.04;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .set-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .set-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--gold);
+    opacity: 0.7;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .set-title-wrap { flex: 1; min-width: 0; }
+
+  .set-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+
+  .set-sub {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-family: 'Noto Sans', sans-serif;
+  }
+
+  .set-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    line-height: 1;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .set-price-old {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-light);
+    opacity: 0.5;
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+  }
+  .set-price-old::after {
+    content: '';
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    top: 50%;
+    height: 1.5px;
+    background: var(--accent);
+    opacity: 0.7;
+    transform: rotate(-8deg);
+    border-radius: 1px;
+  }
+  .set-price-unit {
+    font-size: 14px;
+    opacity: 0.7;
+  }
+
+  .set-items {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    flex: 1;
+  }
+  .set-items li {
+    font-size: 13px;
+    color: var(--text-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  .set-items li::before {
+    content: '—';
+    color: var(--gold);
+    opacity: 0.5;
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+
+  .set-pcs {
+    font-size: 11px;
+    color: var(--text-light);
+    opacity: 0.6;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .set-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    padding-right: 56px;
+  }
+  .set-total-pcs {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-family: 'Noto Sans', sans-serif;
+  }
+  .set-saving {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    font-family: 'Noto Sans', sans-serif;
+    font-weight: 600;
+    display: none;
+  }
+
+  /* Hanko stamp */
+  .set-hanko {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    width: 48px;
+    height: 48px;
+    border: 2.5px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-12deg);
+    z-index: 2;
+    background: var(--card);
+    box-shadow: 0 0 12px rgba(196,70,58,0.15);
+    animation: hankoAppear 0.6s ease both;
+  }
+  .set-hanko::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+  .set-hanko-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  .set-hanko-label {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 8px;
+    color: var(--accent);
+    opacity: 0.7;
+    line-height: 1;
+    margin-top: 1px;
+  }
+  @keyframes hankoAppear {
+    0% { opacity: 0; transform: rotate(-12deg) scale(0.3); }
+    60% { opacity: 1; transform: rotate(-12deg) scale(1.1); }
+    100% { opacity: 1; transform: rotate(-12deg) scale(1); }
+  }
+
+  /* Premium hanko — gold */
+  .set-card-premium .set-hanko {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(184,150,90,0.2);
+  }
+  .set-card-premium .set-hanko::before {
+    border-color: var(--gold);
+  }
+  .set-card-premium .set-hanko-value {
+    color: var(--gold);
+  }
+  .set-card-premium .set-hanko-label {
+    color: var(--gold);
+  }
+
+  /* ---------- Заказ: кнопки добавления ---------- */
+  .add-ctrl {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 28px;
+  }
+  .add-btn {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: border-color 0.25s ease, color 0.25s ease;
+    white-space: nowrap;
+  }
+  .add-btn:hover { border-color: var(--gold); color: var(--text); }
+
+  .qty-ctrl { display: flex; align-items: center; gap: 2px; }
+  .qty-btn {
+    width: 26px; height: 26px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, color 0.2s ease;
+    padding: 0;
+  }
+  .qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .qty-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 26px;
+    text-align: center;
+  }
+
+  .set-card .add-ctrl { justify-content: flex-start; margin-top: 0; padding-right: 56px; }
+
+  /* ---------- Плавающая корзина ---------- */
+  .cart-bar {
+    position: fixed;
+    bottom: 74px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    padding: 12px 22px;
+    cursor: pointer;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.28);
+    font-family: 'Noto Sans', sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.34,1.4,0.64,1), opacity 0.3s ease;
+    max-width: calc(100vw - 32px);
+  }
+  .cart-bar.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .cart-bar-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .cart-bar-count { opacity: 0.75; font-weight: 400; }
+  .cart-bar-total {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* ---------- Модалка оформления ---------- */
+  .order-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .order-overlay.open { opacity: 1; pointer-events: auto; }
+
+  .order-sheet {
+    background: var(--card);
+    width: 100%;
+    max-width: 560px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    padding: 28px 26px 32px;
+    transform: translateY(40px);
+    transition: transform 0.35s cubic-bezier(0.34,1.2,0.64,1);
+    position: relative;
+  }
+  .order-overlay.open .order-sheet { transform: translateY(0); }
+
+  .order-close {
+    position: absolute;
+    top: 18px; right: 18px;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+  .order-close:hover { color: var(--text); }
+
+  .order-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .order-subtitle {
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+  }
+
+  .order-section-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin: 22px 0 10px;
+  }
+
+  .order-lines { display: flex; flex-direction: column; }
+  .order-line {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .order-line:last-child { border-bottom: none; }
+  .order-line-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .order-line-unit { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+  .order-line-sum {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 62px;
+    text-align: right;
+  }
+
+  .order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+    padding-top: 14px;
+  }
+  .order-total-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .order-total-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+    gap: 6px;
+  }
+  .slot-btn {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 4px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .slot-btn:hover:not(:disabled) { border-color: var(--gold); }
+  .slot-btn.active {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .slot-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  .order-field { margin-bottom: 12px; }
+  .order-field input,
+  .order-field textarea {
+    width: 100%;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 11px 13px;
+    transition: border-color 0.2s ease;
+  }
+  .order-field input:focus,
+  .order-field textarea:focus { outline: none; border-color: var(--gold); }
+  .order-field input::placeholder,
+  .order-field textarea::placeholder { color: var(--text-light); opacity: 0.7; }
+  .order-field textarea { resize: vertical; min-height: 62px; }
+  .order-field.invalid input,
+  .order-field.invalid textarea { border-color: var(--accent); }
+
+  .order-error {
+    color: var(--accent);
+    font-size: 12px;
+    margin: 8px 0 0;
+    min-height: 16px;
+  }
+
+  .order-submit {
+    width: 100%;
+    margin-top: 18px;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  .order-submit:hover:not(:disabled) { opacity: 0.88; }
+  .order-submit:disabled { opacity: 0.5; cursor: default; }
+
+  .order-empty {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+    padding: 30px 0;
+  }
+
+  .order-success { text-align: center; padding: 20px 0 10px; }
+  .order-success-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 46px;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .order-success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .order-success-text {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
   @media (max-width: 600px) {
+    .order-sheet { padding: 24px 18px 28px; }
+    .cart-bar { bottom: 72px; padding: 11px 18px; gap: 12px; }
+    .add-ctrl { margin-top: 6px; }
+    .sets-grid { grid-template-columns: 1fr; }
     .hero { padding: 60px 20px 40px; }
     .hero::before { font-size: 180px; }
-    .menu-container { padding: 0 16px 80px; }
+    .menu-container { padding: 16px 16px 80px; }
     .menu-item { grid-template-columns: 48px 1fr auto 18px; gap: 12px; padding: 14px 0; }
     .item-illustration { width: 48px; height: 48px; }
     .item-illustration svg { width: 36px; height: 36px; }
@@ -179,59 +1083,66 @@
   }
 </style>
 </head>
-<body>
+<body class="dark">
+
+<canvas id="sakura-canvas"></canvas>
 
 <header class="hero">
-  <div class="lang-switcher">
-    <div class="lang-slider-track" id="langTrack">
-      <div class="lang-pill" id="langPill"></div>
-      <button class="lang-btn active" id="btnRu" onclick="setLang('ru')">
-        <svg class="lang-flag" viewBox="0 0 18 13" xmlns="http://www.w3.org/2000/svg">
-          <rect width="18" height="4.33" fill="#fff"/>
-          <rect y="4.33" width="18" height="4.34" fill="#0039A6"/>
-          <rect y="8.67" width="18" height="4.33" fill="#D52B1E"/>
-        </svg>
-        РУ
-      </button>
-      <button class="lang-btn" id="btnDe" onclick="setLang('de')">
-        <svg class="lang-flag" viewBox="0 0 18 13" xmlns="http://www.w3.org/2000/svg">
-          <rect width="18" height="4.33" fill="#000"/>
-          <rect y="4.33" width="18" height="4.34" fill="#D00"/>
-          <rect y="8.67" width="18" height="4.33" fill="#FFCE00"/>
-        </svg>
-        DE
-      </button>
-    </div>
-  </div>
   <div class="hero-content">
-    <div class="hero-badge" data-i18n="badge">☆ Свежие ингредиенты каждый день</div>
-    <h1>Суши<span>-</span>бар</h1>
+    <div class="hero-badge" data-i18n="badge">手作り · Готовим как для себя</div>
+    <h1>Sakura<span>.</span>Bar</h1>
     <p class="hero-sub" data-i18n="sub">Аутентичная кухня · Авторские роллы · С любовью к деталям</p>
   </div>
   <div class="divider-line"></div>
+  <div class="order-date"><div class="order-date-inner" data-i18n="order_date">Заказы на пятницу, 27 марта</div></div>
 </header>
 
+<nav class="section-nav" id="sectionNav">
+  <button class="section-nav-btn active" onclick="scrollToSection('cat-philadelphia')">フィラ<small style="display:block;font-family:'Noto Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-top:2px">Philadelphia</small></button>
+  <span class="section-nav-sep">·</span>
+  <button class="section-nav-btn" onclick="scrollToSection('cat-author')">特製<small style="display:block;font-family:'Noto Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-top:2px">Special</small></button>
+  <span class="section-nav-sep">·</span>
+  <button class="section-nav-btn" onclick="scrollToSection('cat-futomaki')">太巻<small style="display:block;font-family:'Noto Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-top:2px">Futomaki</small></button>
+  <span class="section-nav-sep">·</span>
+  <button class="section-nav-btn" onclick="scrollToSection('cat-maki')">巻き<small style="display:block;font-family:'Noto Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-top:2px">Maki</small></button>
+  <span class="section-nav-sep">·</span>
+  <button class="section-nav-btn" onclick="scrollToSection('cat-gunkan')">軍艦<small style="display:block;font-family:'Noto Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-top:2px">Gunkan</small></button>
+  <span class="section-nav-sep">·</span>
+  <button class="section-nav-btn" onclick="scrollToSection('cat-sets')">御膳<small style="display:block;font-family:'Noto Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-top:2px">Sets</small></button>
+</nav>
+
 <main class="menu-container">
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')">
+      <span class="filter-kanji">全</span><span data-i18n="filter_all">Все</span>
+    </button>
+    <button class="filter-btn" data-filter="spicy" onclick="setFilter(this,'spicy')">
+      <span class="filter-kanji">辛</span><span data-i18n="filter_spicy">Острое</span>
+    </button>
+    <button class="filter-btn" data-filter="vegan" onclick="setFilter(this,'vegan')">
+      <span class="filter-kanji">菜</span><span data-i18n="filter_vegan">Веган</span>
+    </button>
+  </div>
 
   <!-- ФИЛАДЕЛЬФИЯ -->
   <section class="category cat-philadelphia">
     <div class="category-header">
-      <div class="category-icon">🍣</div>
-      <div class="category-title" data-i18n="cat_philadelphia">Филадельфия<small>Philadelphia Rolls</small></div>
+      <div class="category-header-inner">
+        <div class="category-title" data-i18n="cat_philadelphia">Филадельфия<small>Philadelphia Rolls</small></div>
+      </div>
     </div>
     <div class="menu-items">
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap" data-tags="fish gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><rect x="8" y="18" width="44" height="24" rx="12" fill="#F5A68C"/><rect x="12" y="22" width="36" height="16" rx="8" fill="#FFF5F0"/><rect x="16" y="26" width="28" height="8" rx="4" fill="#F0F0E8"/><ellipse cx="24" cy="30" rx="3" ry="2.5" fill="#8BC48A"/><ellipse cx="36" cy="30" rx="3" ry="2.5" fill="#8BC48A"/><rect x="10" y="20" width="40" height="2" rx="1" fill="#E8896E" opacity="0.5"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/phil-spicy.png" alt="Филадельфия Классик"></div>
           <div class="item-info">
             <div class="item-name">Филадельфия Классик <span class="item-tag tag-popular">Хит</span></div>
             <div class="item-desc">Лосось, сливочный сыр, огурец, рис, нори</div>
             <div class="item-meta">8 шт · 250 г</div>
           </div>
-          <div class="item-price"><div class="price-value">9.90 <span class="price-unit">€</span></div></div>
+          <div class="item-price"><div class="price-value">10.90 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
@@ -240,60 +1151,304 @@
         </div></div>
       </div>
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap" data-tags="fish spicy gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><rect x="6" y="17" width="48" height="26" rx="13" fill="#E87C62"/><rect x="10" y="21" width="40" height="18" rx="9" fill="#F5A68C"/><rect x="14" y="25" width="32" height="10" rx="5" fill="#FFF5F0"/><ellipse cx="23" cy="30" rx="4" ry="3" fill="#A8D5A2"/><ellipse cx="37" cy="30" rx="4" ry="3" fill="#A8D5A2"/><circle cx="20" cy="13" r="2" fill="#FF8B6A" opacity="0.6"/><circle cx="30" cy="11" r="2.5" fill="#FF8B6A" opacity="0.5"/><circle cx="40" cy="13" r="2" fill="#FF8B6A" opacity="0.6"/></svg>
-          </div>
-          <div class="item-info">
-            <div class="item-name">Филадельфия Де Люкс</div>
-            <div class="item-desc">Двойной лосось, сливочный сыр, авокадо, тобико</div>
-            <div class="item-meta">8 шт · 290 г</div>
-          </div>
-          <div class="item-price"><div class="price-value">13.90 <span class="price-unit">€</span></div></div>
-          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </div>
-        <div class="item-detail"><div class="detail-inner">
-          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Двойной лосось с/с, сливочный сыр, спелое авокадо, икра тобико, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Икра</span></div></div>
-          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">402</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">18</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">19</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">36</div><div class="kbju-label">Углев.</div></div></div></div>
-        </div></div>
-      </div>
-
-      <div class="menu-item-wrap">
-        <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><rect x="8" y="18" width="44" height="24" rx="12" fill="#F5A68C"/><rect x="12" y="22" width="36" height="16" rx="8" fill="#FFF5F0"/><rect x="16" y="26" width="28" height="8" rx="4" fill="#F0F0E8"/><circle cx="22" cy="28" r="2" fill="#C4463A" opacity="0.7"/><circle cx="30" cy="28" r="2" fill="#C4463A" opacity="0.7"/><circle cx="38" cy="28" r="2" fill="#C4463A" opacity="0.7"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/phil-spicy.png" alt="Филадельфия Спайси"></div>
           <div class="item-info">
             <div class="item-name">Филадельфия Спайси <span class="item-tag tag-spicy">Острый</span></div>
-            <div class="item-desc">Лосось, сливочный сыр, спайси соус, тобико, зелёный лук</div>
+            <div class="item-desc">Лосось, сливочный сыр, спайси соус</div>
             <div class="item-meta">8 шт · 260 г</div>
           </div>
-          <div class="item-price"><div class="price-value">11.50 <span class="price-unit">€</span></div></div>
+          <div class="item-price"><div class="price-value">12.50 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
-          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось, сливочный сыр, спайси соус на основе шрирачи, тобико, зелёный лук, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Икра</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось, сливочный сыр, спайси соус на основе шрирачи, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Глютен</span></div></div>
           <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">344</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">15</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">14</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">38</div><div class="kbju-label">Углев.</div></div></div></div>
         </div></div>
       </div>
 
-      <div class="menu-item-wrap">
+    </div>
+  </section>
+
+  <!-- АВТОРСКИЕ РОЛЛЫ -->
+  <section class="category cat-author">
+    <div class="category-header">
+      <div class="category-header-inner">
+        <div class="category-title" data-i18n="cat_author">Авторские роллы<small>Special Rolls</small></div>
+      </div>
+    </div>
+    <div class="menu-items">
+
+      <div class="menu-item-wrap" data-tags="fish gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><rect x="8" y="18" width="44" height="24" rx="12" fill="#F5E6C8"/><rect x="12" y="22" width="36" height="16" rx="8" fill="#F5A68C"/><rect x="16" y="26" width="28" height="8" rx="4" fill="#FFF5F0"/><circle cx="18" cy="20" r="0.8" fill="#3C3426"/><circle cx="24" cy="19" r="1" fill="#D4C49A"/><circle cx="30" cy="18.5" r="0.8" fill="#3C3426"/><circle cx="36" cy="19" r="1" fill="#D4C49A"/><circle cx="42" cy="20" r="0.8" fill="#3C3426"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/roll-tokyo.png" alt="Ролл Токио"></div>
           <div class="item-info">
-            <div class="item-name">Филадельфия в кунжуте</div>
-            <div class="item-desc">Лосось, сливочный сыр, огурец, белый и чёрный кунжут</div>
-            <div class="item-meta">8 шт · 260 г</div>
+            <div class="item-name">Ролл Токио <span class="item-tag tag-popular">Хит</span></div>
+            <div class="item-desc">Лосось, сливочный сыр, авокадо сверху, соус унаги, кунжут</div>
+            <div class="item-meta">8 шт · 280 г</div>
           </div>
           <div class="item-price"><div class="price-value">10.90 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
-          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось, сливочный сыр, огурец, белый и чёрный кунжут, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
-          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">330</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">14</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">13</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">38</div><div class="kbju-label">Углев.</div></div></div></div>
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось норвежский с/с, сливочный сыр Cream Cheese, рис для суши, нори, спелое авокадо, соус унаги, кунжут</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Соя</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">348</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">16</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">18</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">32</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="gluten">
+        <div class="menu-item">
+          <div class="item-illustration">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="21" fill="#2D3B2D"/>
+              <circle cx="30" cy="30" r="18" fill="#F2EFE6"/>
+              <circle cx="30" cy="31" r="8.5" fill="#EFE6D8"/>
+              <ellipse cx="24" cy="25" rx="7" ry="4.6" fill="#8DB86B" transform="rotate(-12 24 25)"/>
+              <ellipse cx="24" cy="25" rx="4.2" ry="2.6" fill="#A4CC82" transform="rotate(-12 24 25)"/>
+              <ellipse cx="36" cy="26" rx="6.4" ry="4.2" fill="#8DB86B" transform="rotate(10 36 26)"/>
+              <ellipse cx="36" cy="26" rx="3.8" ry="2.4" fill="#A4CC82" transform="rotate(10 36 26)"/>
+              <ellipse cx="27" cy="35" rx="5.4" ry="3.6" fill="#F0A088"/>
+              <ellipse cx="35" cy="36" rx="4.6" ry="3.1" fill="#F0A088"/>
+              <path d="M18 42 Q26 39 34 42" stroke="#8A5A2A" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.75"/>
+              <ellipse cx="30" cy="20" rx="0.9" ry="0.6" fill="#F5E6C8"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <div class="item-name">Ролл Осака <span class="item-tag tag-new">New</span></div>
+            <div class="item-desc">Креветка, сливочный сыр, авокадо сверху, соус унаги, кунжут</div>
+            <div class="item-meta">8 шт · 280 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">10.90 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Креветка, сливочный сыр Cream Cheese, рис для суши, нори, спелое авокадо, соус унаги, кунжут</div><div class="detail-allergens"><span class="allergen-tag">Ракообразные</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Соя</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="fish gluten">
+        <div class="menu-item">
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/roll-katsuo.png" alt="Ролл Кацуо"></div>
+          <div class="item-info">
+            <div class="item-name">Ролл Кацуо</div>
+            <div class="item-desc">Жареный лосось, сливочный сыр, огурец, стружка тунца, кунжут</div>
+            <div class="item-meta">8 шт · 270 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">11.50 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Жареный лосось, сливочный сыр Cream Cheese, свежий огурец, рис для суши, нори, стружка тунца, кунжут</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">362</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">18</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">16</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">34</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="fish spicy gluten">
+        <div class="menu-item">
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/roll-fuji.png" alt="Ролл Фуджи"></div>
+          <div class="item-info">
+            <div class="item-name">Ролл Фуджи <span class="item-tag tag-spicy">Острый</span></div>
+            <div class="item-desc">Лосось, сливочный сыр, чука, спайси соус</div>
+            <div class="item-meta">8 шт · 300 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">10.90 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось норвежский с/с, сливочный сыр Cream Cheese, чука (водоросли), спайси соус, рис для суши, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">334</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">15</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">14</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">36</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="fish spicy">
+        <div class="menu-item">
+          <div class="item-illustration">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bowl -->
+              <ellipse cx="30" cy="38" rx="22" ry="10" fill="#3A3028"/>
+              <ellipse cx="30" cy="36" rx="22" ry="10" fill="#4A3E32"/>
+              <ellipse cx="30" cy="36" rx="19" ry="8" fill="#2A2218"/>
+              <!-- Chuka base -->
+              <ellipse cx="28" cy="33" rx="10" ry="5" fill="#4A7A3A" opacity="0.9"/>
+              <ellipse cx="32" cy="34" rx="8" ry="4" fill="#3D6B2E" opacity="0.8"/>
+              <!-- Salmon slices -->
+              <rect x="22" y="28" width="10" height="5" rx="2" fill="#D4735A" transform="rotate(-15 27 30)"/>
+              <rect x="28" y="27" width="9" height="4.5" rx="2" fill="#E08060" transform="rotate(10 32 29)"/>
+              <!-- Avocado -->
+              <ellipse cx="36" cy="31" rx="5" ry="3.5" fill="#8DB86B" transform="rotate(20 36 31)"/>
+              <ellipse cx="36" cy="31" rx="3" ry="2" fill="#A4CC82" transform="rotate(20 36 31)"/>
+              <!-- Crab sticks -->
+              <rect x="20" y="30" width="7" height="2.5" rx="1" fill="#E8A088" transform="rotate(-25 23 31)"/>
+              <line x1="20.5" y1="30.5" x2="20.5" y2="32.5" stroke="#D4735A" stroke-width="0.4" transform="rotate(-25 23 31)"/>
+              <line x1="22" y1="30.5" x2="22" y2="32.5" stroke="#D4735A" stroke-width="0.4" transform="rotate(-25 23 31)"/>
+              <!-- Spicy sauce drizzle -->
+              <path d="M24 28 Q28 26 32 28 Q36 30 38 28" stroke="#C4463A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.7"/>
+              <!-- Sesame seeds -->
+              <ellipse cx="26" cy="30" rx="0.8" ry="0.5" fill="#F5E6C8" transform="rotate(30 26 30)"/>
+              <ellipse cx="33" cy="29" rx="0.8" ry="0.5" fill="#F5E6C8" transform="rotate(-20 33 29)"/>
+              <ellipse cx="30" cy="32" rx="0.8" ry="0.5" fill="#F5E6C8" transform="rotate(10 30 32)"/>
+              <!-- Bowl rim highlight -->
+              <ellipse cx="30" cy="36" rx="19" ry="8" fill="none" stroke="#5A4E3E" stroke-width="0.5" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <div class="item-name">Салат Сакура <span class="item-tag tag-new">New</span></div>
+            <div class="item-desc">Чука, жареный лосось, крабовые палочки, авокадо, спайси соус</div>
+            <div class="item-meta">1 порция</div>
+          </div>
+          <div class="item-price"><div class="price-value">9.90 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Чука (водоросли), жареный лосось, крабовые палочки, спелое авокадо, спайси соус, кунжут</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Кунжут</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="fish spicy gluten">
+        <div class="menu-item">
+          <div class="item-illustration">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="32" r="20" fill="#2D3B2D"/>
+              <circle cx="30" cy="32" r="17" fill="#F2EFE6"/>
+              <circle cx="30" cy="33" r="7.5" fill="#FBF7EE"/>
+              <rect x="24" y="29" width="11" height="5.5" rx="2.5" fill="#B7D98F"/>
+              <rect x="25.5" y="30.5" width="8" height="2.6" rx="1.3" fill="#D6ECBB"/>
+              <path d="M11 28 Q30 8 49 28 Q30 20 11 28" fill="#D9743F"/>
+              <ellipse cx="30" cy="25" rx="18" ry="8.5" fill="#E08A50"/>
+              <ellipse cx="30" cy="24" rx="15" ry="6.6" fill="#EFA168"/>
+              <ellipse cx="23" cy="23" rx="5" ry="2.8" fill="#E8B48A" transform="rotate(-10 23 23)"/>
+              <ellipse cx="36" cy="24" rx="4.4" ry="2.4" fill="#F0C2A0" transform="rotate(8 36 24)"/>
+              <path d="M17 26 Q24 22 30 26 Q36 30 43 25" stroke="#C4463A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <ellipse cx="12" cy="36" rx="0.9" ry="0.6" fill="#F5E6C8"/>
+              <ellipse cx="15" cy="41" rx="0.9" ry="0.6" fill="#F5E6C8"/>
+              <ellipse cx="45" cy="37" rx="0.9" ry="0.6" fill="#F5E6C8"/>
+              <ellipse cx="43" cy="42" rx="0.9" ry="0.6" fill="#F5E6C8"/>
+              <path d="M22 12 Q24 8 22 5" stroke="#C9884A" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+              <path d="M30 10 Q32 6 30 3" stroke="#C9884A" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.4"/>
+              <path d="M38 12 Q40 8 38 5" stroke="#C9884A" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <div class="item-name">Горячий ролл <span class="item-tag tag-new">New</span></div>
+            <div class="item-desc">Огурец, сливочный сыр, кунжут · шапка из жареного лосося, краба и спайси соуса</div>
+            <div class="item-meta">8 шт · 310 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">12.50 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Свежий огурец, сливочный сыр Cream Cheese, рис для суши, нори, кунжут по бокам, шапка из жареного лосося, крабовых палочек и спайси соуса</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Соя</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТОМАКИ -->
+  <section class="category cat-futomaki">
+    <div class="category-header">
+      <div class="category-header-inner">
+        <div class="category-title" data-i18n="cat_futomaki">Футомаки<small>Futomaki Rolls</small></div>
+      </div>
+    </div>
+    <div class="menu-items">
+
+      <div class="menu-item-wrap" data-tags="fish gluten">
+        <div class="menu-item">
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/futo-kani.png" alt="Футомаки Кани"></div>
+          <div class="item-info">
+            <div class="item-name">Футомаки Кани <span class="item-tag tag-new">New</span></div>
+            <div class="item-desc">Крабовые палочки, авокадо, огурец, чука · кунжутный дрессинг</div>
+            <div class="item-meta">8 шт · 290 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">9.90 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Крабовые палочки, спелое авокадо, свежий огурец, чука (водоросли), рис для суши, нори, кунжутный дрессинг, кунжут</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Соя</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="gluten">
+        <div class="menu-item">
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/futo-ebi.png" alt="Футомаки Эби"></div>
+          <div class="item-info">
+            <div class="item-name">Футомаки Эби <span class="item-tag tag-new">New</span></div>
+            <div class="item-desc">Креветка, сливочный сыр, авокадо, огурец · соус унаги</div>
+            <div class="item-meta">8 шт · 300 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">11.90 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Креветка, сливочный сыр Cream Cheese, спелое авокадо, свежий огурец, рис для суши, нори, соус унаги, кунжут</div><div class="detail-allergens"><span class="allergen-tag">Ракообразные</span><span class="allergen-tag">Молоко</span><span class="allergen-tag">Соя</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="fish spicy gluten">
+        <div class="menu-item">
+          <div class="item-illustration">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="23" fill="#2D3B2D"/>
+              <circle cx="30" cy="30" r="20" fill="#F2EFE6"/>
+              <rect x="18" y="22" width="13" height="6.5" rx="3" fill="#E08060" transform="rotate(-8 24 25)"/>
+              <rect x="18" y="22" width="13" height="2.5" rx="1.2" fill="#F09878" transform="rotate(-8 24 25)"/>
+              <rect x="31" y="23" width="12" height="6" rx="3" fill="#E08060" transform="rotate(10 37 26)"/>
+              <path d="M18 36 Q24 32 30 36 Q36 40 42 35" stroke="#4A7A3A" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <rect x="20" y="40" width="9" height="5" rx="2.5" fill="#B7D98F"/>
+              <path d="M16 31 Q23 28 30 31 Q37 34 44 31" stroke="#C4463A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <ellipse cx="35" cy="42" rx="0.9" ry="0.6" fill="#F5E6C8"/>
+              <ellipse cx="27" cy="17" rx="0.9" ry="0.6" fill="#F5E6C8"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <div class="item-name">Футомаки Спайси <span class="item-tag tag-spicy">Острый</span></div>
+            <div class="item-desc">Лосось, чука, огурец · спайси соус</div>
+            <div class="item-meta">8 шт · 300 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">11.90 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось норвежский с/с, чука (водоросли), свежий огурец, рис для суши, нори, спайси соус (шрирача, майонез), кунжут</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Соя</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="vegan gluten">
+        <div class="menu-item">
+          <div class="item-illustration">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="23" fill="#2D3B2D"/>
+              <circle cx="30" cy="30" r="20" fill="#F2EFE6"/>
+              <ellipse cx="24" cy="24" rx="7" ry="4.8" fill="#8DB86B" transform="rotate(-12 24 24)"/>
+              <ellipse cx="24" cy="24" rx="4.2" ry="2.8" fill="#A4CC82" transform="rotate(-12 24 24)"/>
+              <ellipse cx="37" cy="26" rx="6" ry="4" fill="#8DB86B" transform="rotate(14 37 26)"/>
+              <ellipse cx="37" cy="26" rx="3.5" ry="2.3" fill="#A4CC82" transform="rotate(14 37 26)"/>
+              <rect x="19" y="33" width="11" height="6.5" rx="3" fill="#B7D98F"/>
+              <rect x="20.5" y="34.5" width="8" height="3.2" rx="1.6" fill="#D6ECBB"/>
+              <path d="M31 36 Q36 32 41 36 Q44 38 46 35" stroke="#4A7A3A" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              <path d="M16 31 Q23 28 30 31" stroke="#8A5A2A" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7"/>
+              <ellipse cx="31" cy="18" rx="0.9" ry="0.6" fill="#F5E6C8"/>
+              <ellipse cx="25" cy="43" rx="0.9" ry="0.6" fill="#F5E6C8"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <div class="item-name">Футомаки Ясай <span class="item-tag tag-vegan">Веган</span></div>
+            <div class="item-desc">Авокадо, огурец, чука, кунжут · соус унаги</div>
+            <div class="item-meta">8 шт · 290 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">9.50 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Спелое авокадо, свежий огурец, чука (водоросли), рис для суши, нори, соус унаги, кунжут</div><div class="detail-allergens"><span class="allergen-tag">Соя</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
         </div></div>
       </div>
 
@@ -303,22 +1458,21 @@
   <!-- МАКИ -->
   <section class="category cat-maki">
     <div class="category-header">
-      <div class="category-icon">🥢</div>
-      <div class="category-title" data-i18n="cat_maki">Маки роллы<small>Maki Rolls</small></div>
+      <div class="category-header-inner">
+        <div class="category-title" data-i18n="cat_maki">Маки роллы<small>Maki Rolls</small></div>
+      </div>
     </div>
     <div class="menu-items">
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap" data-tags="fish gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" fill="#2D3B2D"/><circle cx="30" cy="30" r="16" fill="#F0F0E8"/><circle cx="30" cy="30" r="10" fill="#F5A68C"/><circle cx="30" cy="30" r="6" fill="#E8896E"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/maki-salmon.png" alt="Лосось маки"></div>
           <div class="item-info">
             <div class="item-name">Лосось маки <span class="item-tag tag-popular">Хит</span></div>
-            <div class="item-desc">Свежий лосось, рис, нори</div>
+            <div class="item-desc">Свежий лосось с/с, рис для суши, нори, кунжут</div>
             <div class="item-meta">6 шт · 140 г</div>
           </div>
-          <div class="item-price"><div class="price-value">6.90 <span class="price-unit">€</span></div></div>
+          <div class="item-price"><div class="price-value">7.50 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
@@ -327,13 +1481,13 @@
         </div></div>
       </div>
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap unavailable" data-tags="fish gluten">
         <div class="menu-item">
           <div class="item-illustration">
             <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" fill="#2D3B2D"/><circle cx="30" cy="30" r="16" fill="#F0F0E8"/><circle cx="30" cy="30" r="10" fill="#D45B5B"/><circle cx="30" cy="30" r="6" fill="#B83A3A"/></svg>
           </div>
           <div class="item-info">
-            <div class="item-name">Тунец маки</div>
+            <div class="item-name">Тунец маки <span class="item-tag tag-unavailable">Недоступно</span></div>
             <div class="item-desc">Тунец, рис, нори, васаби</div>
             <div class="item-meta">6 шт · 140 г</div>
           </div>
@@ -346,17 +1500,15 @@
         </div></div>
       </div>
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap" data-tags="vegan gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" fill="#2D3B2D"/><circle cx="30" cy="30" r="16" fill="#F0F0E8"/><circle cx="30" cy="30" r="10" fill="#C8E6C0"/><circle cx="30" cy="30" r="6" fill="#8BC48A"/><circle cx="30" cy="30" r="3" fill="#6BA86A"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/maki-cucumber.png" alt="Огурец маки"></div>
           <div class="item-info">
-            <div class="item-name">Огурец маки</div>
+            <div class="item-name">Огурец маки <span class="item-tag tag-vegan">Веган</span></div>
             <div class="item-desc">Свежий огурец, рис, нори, кунжут</div>
             <div class="item-meta">6 шт · 120 г</div>
           </div>
-          <div class="item-price"><div class="price-value">5.20 <span class="price-unit">€</span></div></div>
+          <div class="item-price"><div class="price-value">5.50 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
@@ -365,41 +1517,88 @@
         </div></div>
       </div>
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap" data-tags="vegan gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" fill="#2D3B2D"/><circle cx="30" cy="30" r="16" fill="#F0F0E8"/><circle cx="30" cy="30" r="10" fill="#A8D5A2"/><circle cx="30" cy="30" r="6" fill="#D4E8A0"/><circle cx="26" cy="26" r="1.5" fill="#FF8B6A" opacity="0.7"/><circle cx="34" cy="28" r="1" fill="#FF8B6A" opacity="0.5"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/maki-avocado.png" alt="Авокадо маки"></div>
           <div class="item-info">
-            <div class="item-name">Авокадо маки</div>
-            <div class="item-desc">Спелое авокадо, рис, нори, тобико</div>
+            <div class="item-name">Авокадо маки <span class="item-tag tag-vegan">Веган</span></div>
+            <div class="item-desc">Спелое авокадо, рис, нори</div>
             <div class="item-meta">6 шт · 130 г</div>
           </div>
-          <div class="item-price"><div class="price-value">5.90 <span class="price-unit">€</span></div></div>
+          <div class="item-price"><div class="price-value">6.50 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
-          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Спелое авокадо, рис, нори, икра тобико</div><div class="detail-allergens"><span class="allergen-tag">Икра</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Спелое авокадо, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Глютен</span></div></div>
           <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">138</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">3</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">6</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">20</div><div class="kbju-label">Углев.</div></div></div></div>
         </div></div>
       </div>
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap" data-tags="fish spicy gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" fill="#2D3B2D"/><circle cx="30" cy="30" r="16" fill="#F0F0E8"/><circle cx="30" cy="30" r="10" fill="#F5A68C"/><circle cx="30" cy="30" r="6" fill="#E06040"/><path d="M22 28 Q26 24 30 28 Q34 32 38 28" stroke="#C4463A" stroke-width="1.2" fill="none" opacity="0.6"/><circle cx="25" cy="22" r="1" fill="#4A6B3E"/><circle cx="35" cy="22" r="1" fill="#4A6B3E"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/maki-salmon.png" alt="Спайси лосось маки"></div>
           <div class="item-info">
             <div class="item-name">Спайси лосось маки <span class="item-tag tag-spicy">Острый</span></div>
-            <div class="item-desc">Лосось, спайси соус, зелёный лук, кунжут</div>
+            <div class="item-desc">Лосось, спайси соус, кунжут</div>
             <div class="item-meta">6 шт · 150 г</div>
           </div>
-          <div class="item-price"><div class="price-value">8.20 <span class="price-unit">€</span></div></div>
+          <div class="item-price"><div class="price-value">8.90 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
-          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось, спайси соус (шрирача, майонез), зелёный лук, кунжут, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось, спайси соус (шрирача, майонез), кунжут, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
           <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">196</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">10</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">8</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">22</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="spicy gluten">
+        <div class="menu-item">
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/maki-chuka.png" alt="Маки Чука Спайси"></div>
+          <div class="item-info">
+            <div class="item-name">Маки Чука Спайси <span class="item-tag tag-spicy">Острый</span></div>
+            <div class="item-desc">Чука, спайси соус, рис, нори</div>
+            <div class="item-meta">6 шт · 120 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">7.50 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Чука (водоросли), спайси соус, рис для суши, нори</div><div class="detail-allergens"><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="fish spicy gluten">
+        <div class="menu-item">
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/maki-spicy-shrimp.png" alt="Маки Спайси Креветка"></div>
+          <div class="item-info">
+            <div class="item-name">Маки Спайси Креветка <span class="item-tag tag-spicy">Острый</span></div>
+            <div class="item-desc">Креветка, спайси соус, рис, нори</div>
+            <div class="item-meta">6 шт · 130 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">8.50 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Креветка, спайси соус (шрирача, майонез), рис для суши, нори</div><div class="detail-allergens"><span class="allergen-tag">Ракообразные</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
+        </div></div>
+      </div>
+
+      <div class="menu-item-wrap" data-tags="fish gluten">
+        <div class="menu-item">
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/maki-spicy-shrimp.png" alt="Маки Креветка"></div>
+          <div class="item-info">
+            <div class="item-name">Маки Креветка</div>
+            <div class="item-desc">Креветка, рис, нори</div>
+            <div class="item-meta">6 шт · 120 г</div>
+          </div>
+          <div class="item-price"><div class="price-value">7.50 <span class="price-unit">€</span></div></div>
+          <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="item-detail"><div class="detail-inner">
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Креветка, рис для суши, нори</div><div class="detail-allergens"><span class="allergen-tag">Ракообразные</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">—</div><div class="kbju-label">Углев.</div></div></div></div>
         </div></div>
       </div>
 
@@ -409,81 +1608,149 @@
   <!-- ГУНКАНЫ -->
   <section class="category cat-gunkan">
     <div class="category-header">
-      <div class="category-icon">🔥</div>
-      <div class="category-title" data-i18n="cat_gunkan">Гунканы<small>Gunkan Maki</small></div>
+      <div class="category-header-inner">
+        <div class="category-title" data-i18n="cat_gunkan">Гунканы<small>Gunkan Maki</small></div>
+      </div>
     </div>
     <div class="menu-items">
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap" data-tags="fish spicy gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><rect x="12" y="28" width="36" height="18" rx="4" fill="#2D3B2D"/><rect x="14" y="30" width="32" height="14" rx="3" fill="#F0F0E8"/><path d="M14 30 Q22 18 30 22 Q38 18 46 30" fill="#F5A68C"/><path d="M16 28 Q22 20 30 24 Q38 20 44 28" fill="#E8896E" opacity="0.5"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/gunkan-salmon.png" alt="Гункан спайси с лососем"></div>
           <div class="item-info">
             <div class="item-name">Гункан спайси с лососем <span class="item-tag tag-spicy">Острый</span></div>
-            <div class="item-desc">Лосось тартар, спайси соус, зелёный лук, рис, нори</div>
+            <div class="item-desc">Лосось тартар, спайси соус, рис, нори</div>
             <div class="item-meta">2 шт · 80 г</div>
           </div>
-          <div class="item-price"><div class="price-value">5.50 <span class="price-unit">€</span></div></div>
+          <div class="item-price"><div class="price-value">6.50 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
-          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось тартар, спайси соус, зелёный лук, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Лосось тартар, спайси соус, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Глютен</span></div></div>
           <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">148</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">9</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">6</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">14</div><div class="kbju-label">Углев.</div></div></div></div>
         </div></div>
       </div>
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap" data-tags="fish spicy gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><rect x="12" y="28" width="36" height="18" rx="4" fill="#2D3B2D"/><rect x="14" y="30" width="32" height="14" rx="3" fill="#F0F0E8"/><path d="M14 30 Q22 18 30 22 Q38 18 46 30" fill="#F5C8A0"/><path d="M18 28 Q26 22 34 26 Q38 22 42 28" fill="#E8A060" opacity="0.5"/><circle cx="22" cy="22" r="1" fill="#4A6B3E"/><circle cx="38" cy="22" r="1" fill="#4A6B3E"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/gunkan-crab.png" alt="Гункан спайси с крабовыми палочками"></div>
           <div class="item-info">
             <div class="item-name">Гункан спайси с крабовыми палочками <span class="item-tag tag-spicy">Острый</span></div>
-            <div class="item-desc">Крабовые палочки, спайси соус, тобико, зелёный лук, рис, нори</div>
+            <div class="item-desc">Крабовые палочки, спайси соус, рис, нори</div>
             <div class="item-meta">2 шт · 80 г</div>
           </div>
           <div class="item-price"><div class="price-value">5.90 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
-          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Крабовые палочки, спайси соус, икра тобико, зелёный лук, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Икра</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Крабовые палочки, спайси соус, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Рыба</span><span class="allergen-tag">Яйцо</span><span class="allergen-tag">Глютен</span></div></div>
           <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">142</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">7</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">5</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">16</div><div class="kbju-label">Углев.</div></div></div></div>
         </div></div>
       </div>
 
-      <div class="menu-item-wrap">
+      <div class="menu-item-wrap" data-tags="fish spicy gluten">
         <div class="menu-item">
-          <div class="item-illustration">
-            <svg viewBox="0 0 60 60" fill="none"><rect x="12" y="28" width="36" height="18" rx="4" fill="#2D3B2D"/><rect x="14" y="30" width="32" height="14" rx="3" fill="#F0F0E8"/><path d="M14 30 Q22 18 30 22 Q38 18 46 30" fill="#FFB5A0"/><path d="M16 28 Q22 20 30 24 Q38 20 44 28" fill="#FF8B6A" opacity="0.5"/><path d="M20 22 Q30 18 40 22" stroke="#E07050" stroke-width="0.8" fill="none" opacity="0.5"/></svg>
-          </div>
+          <div class="item-illustration"><img src="https://snoweye13.github.io/sushi-hall/gunkan-shrimp.png" alt="Гункан спайси с креветками"></div>
           <div class="item-info">
             <div class="item-name">Гункан спайси с креветками <span class="item-tag tag-spicy">Острый</span></div>
-            <div class="item-desc">Креветки, спайси соус, тобико, кунжут, рис, нори</div>
+            <div class="item-desc">Креветки, спайси соус, кунжут, рис, нори</div>
             <div class="item-meta">2 шт · 80 г</div>
           </div>
-          <div class="item-price"><div class="price-value">6.50 <span class="price-unit">€</span></div></div>
+          <div class="item-price"><div class="price-value">6.90 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="item-detail"><div class="detail-inner">
-          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Креветки, спайси соус, икра тобико, кунжут, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Ракообразные</span><span class="allergen-tag">Икра</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
+          <div><div class="detail-section-title">Состав</div><div class="detail-ingredients">Креветки, спайси соус, кунжут, рис, нори</div><div class="detail-allergens"><span class="allergen-tag">Ракообразные</span><span class="allergen-tag">Кунжут</span><span class="allergen-tag">Глютен</span></div></div>
           <div><div class="detail-section-title">Пищевая ценность</div><div class="detail-kbju"><div class="kbju-cell"><div class="kbju-val">152</div><div class="kbju-label">Ккал</div></div><div class="kbju-cell"><div class="kbju-val">9</div><div class="kbju-label">Белки</div></div><div class="kbju-cell"><div class="kbju-val">5</div><div class="kbju-label">Жиры</div></div><div class="kbju-cell"><div class="kbju-val">16</div><div class="kbju-label">Углев.</div></div></div></div>
         </div></div>
       </div>
 
-      <div class="menu-item-wrap unavailable">
+      <div class="menu-item-wrap unavailable" data-tags="fish spicy gluten">
         <div class="menu-item">
           <div class="item-illustration">
             <svg viewBox="0 0 60 60" fill="none"><rect x="12" y="28" width="36" height="18" rx="4" fill="#2D3B2D"/><rect x="14" y="30" width="32" height="14" rx="3" fill="#F0F0E8"/><path d="M14 30 Q22 18 30 22 Q38 18 46 30" fill="#D45B5B"/><path d="M16 28 Q22 20 30 24 Q38 20 44 28" fill="#B83A3A" opacity="0.5"/></svg>
           </div>
           <div class="item-info">
             <div class="item-name">Гункан спайси с тунцом <span class="item-tag tag-unavailable">Недоступно</span></div>
-            <div class="item-desc">Тунец тартар, спайси соус, зелёный лук, рис, нори</div>
+            <div class="item-desc">Тунец тартар, спайси соус, рис, нори</div>
             <div class="item-meta">2 шт · 80 г</div>
           </div>
           <div class="item-price"><div class="price-value">6.50 <span class="price-unit">€</span></div></div>
           <div class="item-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#B8965A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- СЕТЫ -->
+  <section class="category cat-sets">
+    <div class="category-header">
+      <div class="category-header-inner">
+        <div class="category-title" data-i18n="cat_sets">Сеты<small>Set Menus</small></div>
+      </div>
+    </div>
+
+    <div class="sets-grid">
+
+      <div class="set-card">
+        <div class="set-hanko"><span class="set-hanko-value">−10%</span><span class="set-hanko-label">割引</span></div>
+        <div class="set-header">
+          <div class="set-kanji">東</div>
+          <div class="set-title-wrap">
+            <div class="set-name">Сет «Токио»</div>
+            <div class="set-sub">авторские роллы</div>
+          </div>
+          <div class="set-price"><span class="set-price-old">29.90 €</span>26.90 <span class="set-price-unit">€</span></div>
+        </div>
+        <ul class="set-items">
+          <li>Ролл Токио <span class="set-pcs">8 шт</span></li>
+          <li>Ролл Кацуо <span class="set-pcs">8 шт</span></li>
+          <li>Лосось маки <span class="set-pcs">6 шт</span></li>
+        </ul>
+        <div class="set-footer"><span class="set-total-pcs">22 шт</span><span class="set-saving">−15%</span></div>
+      </div>
+
+      <div class="set-card set-card-premium">
+        <div class="set-hanko"><span class="set-hanko-value">−10%</span><span class="set-hanko-label">割引</span></div>
+        <div class="set-header">
+          <div class="set-kanji">御</div>
+          <div class="set-title-wrap">
+            <div class="set-name">Сет «Омакасе»</div>
+            <div class="set-sub">всего понемногу</div>
+          </div>
+          <div class="set-price"><span class="set-price-old">42.10 €</span>37.90 <span class="set-price-unit">€</span></div>
+        </div>
+        <ul class="set-items">
+          <li>Филадельфия Классик <span class="set-pcs">8 шт</span></li>
+          <li>Ролл Токио <span class="set-pcs">8 шт</span></li>
+          <li>Лосось маки <span class="set-pcs">6 шт</span></li>
+          <li>Гункан с крабом <span class="set-pcs">2 шт</span></li>
+          <li>Гункан с креветками <span class="set-pcs">2 шт</span></li>
+        </ul>
+        <div class="set-footer"><span class="set-total-pcs">26 шт</span><span class="set-saving">−15%</span></div>
+      </div>
+
+      <div class="set-card">
+        <div class="set-hanko"><span class="set-hanko-value">−10%</span><span class="set-hanko-label">割引</span></div>
+        <div class="set-header">
+          <div class="set-kanji">花</div>
+          <div class="set-title-wrap">
+            <div class="set-name">Сет «Ханами»</div>
+            <div class="set-sub">на компанию</div>
+          </div>
+          <div class="set-price"><span class="set-price-old">60.10 €</span>53.90 <span class="set-price-unit">€</span></div>
+        </div>
+        <ul class="set-items">
+          <li>Футомаки Эби <span class="set-pcs">8 шт</span></li>
+          <li>Филадельфия Классик <span class="set-pcs">8 шт</span></li>
+          <li>Ролл Осака <span class="set-pcs">8 шт</span></li>
+          <li>Маки Креветка <span class="set-pcs">6 шт</span></li>
+          <li>Огурец маки <span class="set-pcs">6 шт</span></li>
+          <li>Гункан с лососем <span class="set-pcs">2 шт</span></li>
+          <li>Гункан с креветками <span class="set-pcs">2 шт</span></li>
+        </ul>
+        <div class="set-footer"><span class="set-total-pcs">40 шт</span><span class="set-saving">−15%</span></div>
       </div>
 
     </div>
@@ -500,171 +1767,410 @@
   </p>
   <div class="footer-contacts">
     <a href="tel:+491631667220">+49 163 166 7220</a>
-    <span class="contact-dot">·</span>
-    <a href="mailto:info@sushibar.de">info@sushibar.de</a>
   </div>
 </footer>
 
+<button class="cart-bar" id="cartBar" onclick="openOrder()">
+  <span class="cart-bar-label" data-i18n="cart_open">Оформить заказ</span>
+  <span class="cart-bar-count" id="cartCount">0</span>
+  <span class="cart-bar-total" id="cartTotal">0.00 €</span>
+</button>
+
+<div class="order-overlay" id="orderOverlay">
+  <div class="order-sheet" role="dialog" aria-modal="true">
+    <button class="order-close" onclick="closeOrder()" aria-label="Закрыть">✕</button>
+
+    <div id="orderForm">
+      <div class="order-title" data-i18n="order_title">Ваш заказ</div>
+      <div class="order-subtitle" id="orderPickupDate"></div>
+
+      <div class="order-lines" id="orderLines"></div>
+
+      <div id="extrasBlock">
+        <div class="order-section-title" data-i18n="extra_title">Дополнительно</div>
+        <div class="order-lines" id="orderExtras"></div>
+      </div>
+
+      <div class="order-total" id="orderTotalRow">
+        <span class="order-total-label" data-i18n="order_total">Итого</span>
+        <span class="order-total-value" id="orderTotalValue">0.00 €</span>
+      </div>
+
+      <div class="order-section-title" data-i18n="order_time">Время самовывоза</div>
+      <div class="slot-grid" id="slotGrid"></div>
+
+      <div class="order-section-title" data-i18n="order_contacts">Контакты</div>
+      <div class="order-field" id="fieldName"><input type="text" id="orderName" autocomplete="name" placeholder="Имя"></div>
+      <div class="order-field" id="fieldPhone"><input type="tel" id="orderPhone" autocomplete="tel" placeholder="Телефон"></div>
+      <div class="order-field"><textarea id="orderComment" placeholder="Комментарий (аллергии, пожелания)"></textarea></div>
+
+      <p class="order-error" id="orderError"></p>
+      <button class="order-submit" id="orderSubmit" onclick="submitOrder()" data-i18n="order_submit">Отправить заказ</button>
+    </div>
+
+    <div class="order-success" id="orderSuccess" style="display:none">
+      <div class="order-success-kanji">承</div>
+      <div class="order-success-title" data-i18n="success_title">Заказ отправлен</div>
+      <p class="order-success-text" id="orderSuccessText"></p>
+    </div>
+  </div>
+</div>
+
+<div class="lang-switcher">
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Тема">☀️</button>
+  <div class="bar-sep"></div>
+  <div class="lang-slider-track" id="langTrack">
+    <div class="lang-pill" id="langPill"></div>
+    <button class="lang-btn active" id="btnRu" onclick="setLang('ru')">
+      <svg class="lang-flag" viewBox="0 0 18 13" xmlns="http://www.w3.org/2000/svg">
+        <rect width="18" height="4.33" fill="#fff"/>
+        <rect y="4.33" width="18" height="4.34" fill="#0039A6"/>
+        <rect y="8.67" width="18" height="4.33" fill="#D52B1E"/>
+      </svg>
+      РУ
+    </button>
+    <button class="lang-btn" id="btnDe" onclick="setLang('de')">
+      <svg class="lang-flag" viewBox="0 0 18 13" xmlns="http://www.w3.org/2000/svg">
+        <rect width="18" height="4.33" fill="#000"/>
+        <rect y="4.33" width="18" height="4.34" fill="#D00"/>
+        <rect y="8.67" width="18" height="4.33" fill="#FFCE00"/>
+      </svg>
+      DE
+    </button>
+  </div>
+</div>
+
 <script>
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.body.classList.toggle('dark', isDark);
+  document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+}
+
+let activeFilter = 'all';
+function setFilter(btn, filter) {
+  activeFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-item-wrap').forEach(wrap => {
+    if (filter === 'all') {
+      wrap.classList.remove('hidden');
+    } else {
+      const tags = (wrap.dataset.tags || '').split(' ');
+      wrap.classList.toggle('hidden', !tags.includes(filter));
+    }
+  });
+}
+
 const translations = {
   ru: {
-    badge: '☆ Свежие ингредиенты каждый день',
+    badge: '手作り · Готовим как для себя',
+    order_date: 'Заказы на пятницу, 27 марта',
     sub: 'Аутентичная кухня · Авторские роллы · С любовью к деталям',
     cat_philadelphia: ['Филадельфия', 'Philadelphia Rolls'],
+    cat_futomaki: ['Футомаки', 'Futomaki Rolls'],
     cat_maki: ['Маки роллы', 'Maki Rolls'],
     cat_gunkan: ['Гунканы', 'Gunkan Maki'],
+    cat_author: ['Авторские роллы', 'Special Rolls'],
+    cat_sets: ['Сеты', 'Set Menus'],
+    name_author_tokyo: 'Ролл Токио',
+    name_author_osaka: 'Ролл Осака',
+    desc_author_osaka: 'Креветка, сливочный сыр, авокадо сверху, соус унаги, кунжут',
+    ing_author_osaka: 'Креветка, сливочный сыр Cream Cheese, рис для суши, нори, спелое авокадо, соус унаги, кунжут',
+    name_author_katsuo: 'Ролл Кацуо',
+    name_author_fuji: 'Ролл Фуджи',
+    desc_author_tokyo: 'Лосось, сливочный сыр, авокадо сверху, соус унаги, кунжут',
+    desc_author_katsuo: 'Жареный лосось, сливочный сыр, огурец, стружка тунца, кунжут',
+    desc_author_fuji: 'Лосось, сливочный сыр, чука, спайси соус',
+    ing_author_tokyo: 'Лосось норвежский с/с, сливочный сыр Cream Cheese, рис для суши, нори, спелое авокадо, соус унаги, кунжут',
+    ing_author_katsuo: 'Жареный лосось, сливочный сыр Cream Cheese, свежий огурец, рис для суши, нори, стружка тунца, кунжут',
+    ing_author_fuji: 'Лосось норвежский с/с, сливочный сыр Cream Cheese, чука (водоросли), спайси соус, рис для суши, нори',
+    name_author_salad: 'Салат Сакура', desc_author_salad: 'Чука, жареный лосось, крабовые палочки, авокадо, спайси соус',
+    ing_author_salad: 'Чука (водоросли), жареный лосось, крабовые палочки, спелое авокадо, спайси соус, кунжут',
+    name_author_hot: 'Горячий ролл',
+    desc_author_hot: 'Огурец, сливочный сыр, кунжут · шапка из жареного лосося, краба и спайси соуса',
+    ing_author_hot: 'Свежий огурец, сливочный сыр Cream Cheese, рис для суши, нори, кунжут по бокам, шапка из жареного лосося, крабовых палочек и спайси соуса',
     footer_highlight: 'Все блюда готовятся из свежих ингредиентов по заказу',
     footer_text: 'Возможны изменения в составе — уточняйте во время заказа.<br>При наличии аллергии, пожалуйста, сообщите нам!',
-
-    // Теги
-    tag_popular: 'Хит', tag_new: 'New', tag_spicy: 'Острый', tag_unavailable: 'Недоступно',
-
-    // Детали
+    tag_popular: 'Хит', tag_new: 'New', tag_spicy: 'Острый', tag_unavailable: 'Недоступно', tag_vegan: 'Веган',
+    filter_all: 'Все', filter_spicy: 'Острое', filter_vegan: 'Веган', filter_nogluten: 'Без глютена',
     detail_ingredients: 'Состав', detail_nutrition: 'Пищевая ценность',
     kcal: 'Ккал', prot: 'Белки', fat: 'Жиры', carb: 'Углев.',
-
-    // Аллергены
     allergen_fish: 'Рыба', allergen_milk: 'Молоко', allergen_sesame: 'Кунжут',
     allergen_gluten: 'Глютен', allergen_egg: 'Яйцо', allergen_roe: 'Икра',
     allergen_soy: 'Соя', allergen_crust: 'Ракообразные',
-
-    // Названия блюд
     name_phil_classic: 'Филадельфия Классик',
     name_phil_deluxe: 'Филадельфия Де Люкс',
     name_phil_spicy: 'Филадельфия Спайси',
     name_phil_sesame: 'Филадельфия в кунжуте',
+    name_futo_kani: 'Футомаки Кани',
+    desc_futo_kani: 'Крабовые палочки, авокадо, огурец, чука · кунжутный дрессинг',
+    ing_futo_kani: 'Крабовые палочки, спелое авокадо, свежий огурец, чука (водоросли), рис для суши, нори, кунжутный дрессинг, кунжут',
+    name_futo_ebi: 'Футомаки Эби',
+    desc_futo_ebi: 'Креветка, сливочный сыр, авокадо, огурец · соус унаги',
+    ing_futo_ebi: 'Креветка, сливочный сыр Cream Cheese, спелое авокадо, свежий огурец, рис для суши, нори, соус унаги, кунжут',
+    name_futo_spicy: 'Футомаки Спайси',
+    desc_futo_spicy: 'Лосось, чука, огурец · спайси соус',
+    ing_futo_spicy: 'Лосось норвежский с/с, чука (водоросли), свежий огурец, рис для суши, нори, спайси соус (шрирача, майонез), кунжут',
+    name_futo_yasai: 'Футомаки Ясай',
+    desc_futo_yasai: 'Авокадо, огурец, чука, кунжут · соус унаги',
+    ing_futo_yasai: 'Спелое авокадо, свежий огурец, чука (водоросли), рис для суши, нори, соус унаги, кунжут',
     name_maki_salmon: 'Лосось маки',
     name_maki_tuna: 'Тунец маки',
     name_maki_cucumber: 'Огурец маки',
     name_maki_avocado: 'Авокадо маки',
     name_maki_spicy: 'Спайси лосось маки',
+    name_maki_chuka: 'Маки Чука Спайси',
+    name_maki_spicy_shrimp: 'Маки Спайси Креветка',
+    name_maki_ebi: 'Маки Креветка',
     name_gunkan_salmon: 'Гункан спайси с лососем',
     name_gunkan_crab: 'Гункан спайси с крабовыми палочками',
     name_gunkan_shrimp: 'Гункан спайси с креветками',
     name_gunkan_tuna: 'Гункан спайси с тунцом',
-
-    // Описания
     desc_phil_classic: 'Лосось, сливочный сыр, огурец, рис, нори',
-    desc_phil_deluxe: 'Двойной лосось, сливочный сыр, авокадо, тобико',
-    desc_phil_spicy: 'Лосось, сливочный сыр, спайси соус, тобико, зелёный лук',
+    desc_phil_deluxe: 'Двойной лосось, сливочный сыр, авокадо',
+    desc_phil_spicy: 'Лосось, сливочный сыр, спайси соус',
     desc_phil_sesame: 'Лосось, сливочный сыр, огурец, белый и чёрный кунжут',
     desc_maki_salmon: 'Свежий лосось, рис, нори',
     desc_maki_tuna: 'Тунец, рис, нори, васаби',
     desc_maki_cucumber: 'Свежий огурец, рис, нори, кунжут',
-    desc_maki_avocado: 'Спелое авокадо, рис, нори, тобико',
-    desc_maki_spicy: 'Лосось, спайси соус, зелёный лук, кунжут',
-    desc_gunkan_salmon: 'Лосось тартар, спайси соус, зелёный лук, рис, нори',
-    desc_gunkan_crab: 'Крабовые палочки, спайси соус, тобико, зелёный лук, рис, нори',
-    desc_gunkan_shrimp: 'Креветки, спайси соус, тобико, кунжут, рис, нори',
-    desc_gunkan_tuna: 'Тунец тартар, спайси соус, зелёный лук, рис, нори',
-
-    // Полный состав
+    desc_maki_avocado: 'Спелое авокадо, рис, нори',
+    desc_maki_spicy: 'Лосось, спайси соус, кунжут',
+    desc_maki_chuka: 'Чука, спайси соус, рис, нори',
+    desc_maki_spicy_shrimp: 'Креветка, спайси соус, рис, нори',
+    desc_maki_ebi: 'Креветка, рис, нори',
+    desc_gunkan_salmon: 'Лосось тартар, спайси соус, рис, нори',
+    desc_gunkan_crab: 'Крабовые палочки, спайси соус, рис, нори',
+    desc_gunkan_shrimp: 'Креветки, спайси соус, кунжут, рис, нори',
+    desc_gunkan_tuna: 'Тунец тартар, спайси соус, рис, нори',
     ing_phil_classic: 'Лосось норвежский с/с, сливочный сыр Cream Cheese, свежий огурец, рис для суши, нори, кунжутное масло',
-    ing_phil_deluxe: 'Двойной лосось с/с, сливочный сыр, спелое авокадо, икра тобико, рис, нори',
-    ing_phil_spicy: 'Лосось, сливочный сыр, спайси соус на основе шрирачи, тобико, зелёный лук, рис, нори',
+    ing_phil_deluxe: 'Двойной лосось с/с, сливочный сыр, спелое авокадо, рис, нори',
+    ing_phil_spicy: 'Лосось, сливочный сыр, спайси соус на основе шрирачи, рис, нори',
     ing_phil_sesame: 'Лосось, сливочный сыр, огурец, белый и чёрный кунжут, рис, нори',
     ing_maki_salmon: 'Свежий лосось с/с, рис для суши, нори',
     ing_maki_tuna: 'Тунец свежемороженый, рис, нори, паста васаби',
     ing_maki_cucumber: 'Свежий огурец, рис для суши, нори, белый кунжут',
-    ing_maki_avocado: 'Спелое авокадо, рис, нори, икра тобико',
-    ing_maki_spicy: 'Лосось, спайси соус (шрирача, майонез), зелёный лук, кунжут, рис, нори',
-    ing_gunkan_salmon: 'Лосось тартар, спайси соус, зелёный лук, рис, нори',
-    ing_gunkan_crab: 'Крабовые палочки, спайси соус, икра тобико, зелёный лук, рис, нори',
-    ing_gunkan_shrimp: 'Креветки, спайси соус, икра тобико, кунжут, рис, нори',
-    ing_gunkan_tuna: 'Тунец тартар, спайси соус, зелёный лук, рис, нори',
+    ing_maki_avocado: 'Спелое авокадо, рис, нори',
+    ing_maki_spicy: 'Лосось, спайси соус (шрирача, майонез), кунжут, рис, нори',
+    ing_maki_chuka: 'Чука (водоросли), спайси соус, рис для суши, нори',
+    ing_maki_spicy_shrimp: 'Креветка, спайси соус (шрирача, майонез), рис для суши, нори',
+    ing_maki_ebi: 'Креветка, рис для суши, нори',
+    ing_gunkan_salmon: 'Лосось тартар, спайси соус, рис, нори',
+    ing_gunkan_crab: 'Крабовые палочки, спайси соус, рис, нори',
+    ing_gunkan_shrimp: 'Креветки, спайси соус, кунжут, рис, нори',
+    ing_gunkan_tuna: 'Тунец тартар, спайси соус, рис, нори',
+
+    // Заказ
+    add_btn: 'В заказ',
+    cart_open: 'Оформить заказ',
+    order_title: 'Ваш заказ',
+    order_pickup_on: 'Самовывоз · ',
+    order_total: 'Итого',
+    extra_title: 'Дополнительно',
+    extra_spicy: 'Спайси соус',
+    order_time: 'Время самовывоза',
+    order_contacts: 'Контакты',
+    ph_name: 'Имя',
+    ph_phone: 'Телефон',
+    ph_comment: 'Комментарий (аллергии, пожелания)',
+    order_submit: 'Отправить заказ',
+    order_sending: 'Отправляем…',
+    order_empty: 'Пока пусто — выберите блюда из меню',
+    err_name: 'Укажите имя',
+    err_phone: 'Укажите телефон для связи',
+    err_slot: 'Выберите время самовывоза',
+    err_send: 'Не удалось отправить заказ. Позвоните нам: +49 163 166 7220',
+    success_title: 'Заказ отправлен',
+    success_text: 'Ждём вас {time}. Мы перезвоним, если что-то нужно уточнить.',
+
+    // Сеты
+    set_tokyo_name: 'Сет «Токио»', set_tokyo_sub: 'авторские роллы',
+    set_omakase_name: 'Сет «Омакасе»', set_omakase_sub: 'всего понемногу',
+    set_pcs: 'шт',
+    set_tokyo_items: ['Ролл Токио','Ролл Кацуо','Лосось маки'],
+    set_omakase_items: ['Филадельфия Классик','Ролл Токио','Лосось маки','Гункан с крабом','Гункан с креветками'],
+    set_hanami_name: 'Сет «Ханами»', set_hanami_sub: 'на компанию',
+    set_hanami_items: ['Футомаки Эби','Филадельфия Классик','Ролл Осака','Маки Креветка','Огурец маки','Гункан с лососем','Гункан с креветками'],
   },
   de: {
-    badge: '☆ Frische Zutaten jeden Tag',
+    badge: '手作り · Gemacht wie für uns selbst',
+    order_date: 'Bestellungen für Freitag, 27. März',
     sub: 'Authentische Küche · Kreative Rollen · Mit Liebe zum Detail',
     cat_philadelphia: ['Philadelphia', 'Philadelphia Rolls'],
+    cat_futomaki: ['Futomaki', 'Futomaki Rolls'],
     cat_maki: ['Maki Rollen', 'Maki Rolls'],
     cat_gunkan: ['Gunkan', 'Gunkan Maki'],
+    cat_author: ['Spezialrollen', 'Special Rolls'],
+    cat_sets: ['Sets', 'Set Menus'],
+    name_author_tokyo: 'Tokyo Roll',
+    name_author_osaka: 'Osaka Roll',
+    desc_author_osaka: 'Garnele, Frischkäse, Avocado oben, Unagi-Sauce, Sesam',
+    ing_author_osaka: 'Garnele, Frischkäse Cream Cheese, Sushi-Reis, Nori, Avocado, Unagi-Sauce, Sesam',
+    name_author_katsuo: 'Katsuo Roll',
+    name_author_fuji: 'Fuji Roll',
+    desc_author_tokyo: 'Lachs, Frischkäse, Avocado oben, Unagi-Sauce, Sesam',
+    desc_author_katsuo: 'Gebratener Lachs, Frischkäse, Gurke, Thunfischflocken, Sesam',
+    desc_author_fuji: 'Lachs, Frischkäse, Chuka, Spicy-Sauce',
+    ing_author_tokyo: 'Norwegischer Lachs, Frischkäse Cream Cheese, Sushi-Reis, Nori, Avocado, Unagi-Sauce, Sesam',
+    ing_author_katsuo: 'Gebratener Lachs, Frischkäse, Gurke, Sushi-Reis, Nori, Thunfischflocken, Sesam',
+    ing_author_fuji: 'Norwegischer Lachs, Frischkäse, Chuka (Algen), Spicy-Sauce, Sushi-Reis, Nori',
+    name_author_salad: 'Sakura Salat', desc_author_salad: 'Chuka, gebratener Lachs, Krebsstäbchen, Avocado, Spicy-Sauce',
+    ing_author_salad: 'Chuka (Algen), gebratener Lachs, Krebsstäbchen, Avocado, Spicy-Sauce, Sesam',
+    name_author_hot: 'Heiße Rolle',
+    desc_author_hot: 'Gurke, Frischkäse, Sesam · Haube aus gebratenem Lachs, Krebsstäbchen und Spicy-Sauce',
+    ing_author_hot: 'Frische Gurke, Frischkäse Cream Cheese, Sushi-Reis, Nori, Sesam seitlich, Haube aus gebratenem Lachs, Krebsstäbchen und Spicy-Sauce',
     footer_highlight: 'Alle Gerichte werden frisch auf Bestellung zubereitet',
     footer_text: 'Zutatenänderungen möglich — bitte beim Bestellen nachfragen.<br>Bei Allergien bitten wir um einen Hinweis!',
-
-    tag_popular: 'Beliebt', tag_new: 'Neu', tag_spicy: 'Scharf', tag_unavailable: 'Nicht verfügbar',
-
+    tag_popular: 'Beliebt', tag_new: 'Neu', tag_spicy: 'Scharf', tag_unavailable: 'Nicht verfügbar', tag_vegan: 'Vegan',
+    filter_all: 'Alle', filter_spicy: 'Scharf', filter_vegan: 'Vegan', filter_nogluten: 'Glutenfrei',
     detail_ingredients: 'Zutaten', detail_nutrition: 'Nährwerte',
     kcal: 'Kcal', prot: 'Eiweiß', fat: 'Fett', carb: 'Kohlenhydr.',
-
     allergen_fish: 'Fisch', allergen_milk: 'Milch', allergen_sesame: 'Sesam',
     allergen_gluten: 'Gluten', allergen_egg: 'Ei', allergen_roe: 'Rogen',
     allergen_soy: 'Soja', allergen_crust: 'Krebstiere',
-
     name_phil_classic: 'Philadelphia Klassik',
     name_phil_deluxe: 'Philadelphia De Luxe',
     name_phil_spicy: 'Philadelphia Spicy',
     name_phil_sesame: 'Philadelphia im Sesam',
+    name_futo_kani: 'Futomaki Kani',
+    desc_futo_kani: 'Krebsstäbchen, Avocado, Gurke, Chuka · Sesam-Dressing',
+    ing_futo_kani: 'Krebsstäbchen, reife Avocado, frische Gurke, Chuka (Algen), Sushi-Reis, Nori, Sesam-Dressing, Sesam',
+    name_futo_ebi: 'Futomaki Ebi',
+    desc_futo_ebi: 'Garnele, Frischkäse, Avocado, Gurke · Unagi-Sauce',
+    ing_futo_ebi: 'Garnele, Frischkäse Cream Cheese, reife Avocado, frische Gurke, Sushi-Reis, Nori, Unagi-Sauce, Sesam',
+    name_futo_spicy: 'Futomaki Spicy',
+    desc_futo_spicy: 'Lachs, Chuka, Gurke · Spicy-Sauce',
+    ing_futo_spicy: 'Norwegischer Lachs, Chuka (Algen), frische Gurke, Sushi-Reis, Nori, Spicy-Sauce (Sriracha, Mayonnaise), Sesam',
+    name_futo_yasai: 'Futomaki Yasai',
+    desc_futo_yasai: 'Avocado, Gurke, Chuka, Sesam · Unagi-Sauce',
+    ing_futo_yasai: 'Reife Avocado, frische Gurke, Chuka (Algen), Sushi-Reis, Nori, Unagi-Sauce, Sesam',
     name_maki_salmon: 'Lachs Maki',
     name_maki_tuna: 'Thunfisch Maki',
     name_maki_cucumber: 'Gurken Maki',
     name_maki_avocado: 'Avocado Maki',
     name_maki_spicy: 'Spicy Lachs Maki',
+    name_maki_chuka: 'Maki Chuka Spicy',
+    name_maki_spicy_shrimp: 'Maki Spicy Garnele',
+    name_maki_ebi: 'Maki Garnele',
     name_gunkan_salmon: 'Gunkan Spicy mit Lachs',
     name_gunkan_crab: 'Gunkan Spicy mit Krebsstäbchen',
     name_gunkan_shrimp: 'Gunkan Spicy mit Garnelen',
     name_gunkan_tuna: 'Gunkan Spicy mit Thunfisch',
-
     desc_phil_classic: 'Lachs, Frischkäse, Gurke, Reis, Nori',
-    desc_phil_deluxe: 'Doppelter Lachs, Frischkäse, Avocado, Tobiko',
-    desc_phil_spicy: 'Lachs, Frischkäse, Spicy-Sauce, Tobiko, Frühlingszwiebeln',
+    desc_phil_deluxe: 'Doppelter Lachs, Frischkäse, Avocado',
+    desc_phil_spicy: 'Lachs, Frischkäse, Spicy-Sauce',
     desc_phil_sesame: 'Lachs, Frischkäse, Gurke, weißer und schwarzer Sesam',
     desc_maki_salmon: 'Frischer Lachs, Reis, Nori',
     desc_maki_tuna: 'Thunfisch, Reis, Nori, Wasabi',
     desc_maki_cucumber: 'Frische Gurke, Reis, Nori, Sesam',
-    desc_maki_avocado: 'Reife Avocado, Reis, Nori, Tobiko',
-    desc_maki_spicy: 'Lachs, Spicy-Sauce, Frühlingszwiebeln, Sesam',
-    desc_gunkan_salmon: 'Lachs Tartar, Spicy-Sauce, Frühlingszwiebeln, Reis, Nori',
-    desc_gunkan_crab: 'Krebsstäbchen, Spicy-Sauce, Tobiko, Frühlingszwiebeln, Reis, Nori',
-    desc_gunkan_shrimp: 'Garnelen, Spicy-Sauce, Tobiko, Sesam, Reis, Nori',
-    desc_gunkan_tuna: 'Thunfisch Tartar, Spicy-Sauce, Frühlingszwiebeln, Reis, Nori',
-
+    desc_maki_avocado: 'Reife Avocado, Reis, Nori',
+    desc_maki_spicy: 'Lachs, Spicy-Sauce, Sesam',
+    desc_maki_chuka: 'Chuka, Spicy-Sauce, Reis, Nori',
+    desc_maki_spicy_shrimp: 'Garnele, Spicy-Sauce, Reis, Nori',
+    desc_maki_ebi: 'Garnele, Reis, Nori',
+    desc_gunkan_salmon: 'Lachs Tartar, Spicy-Sauce, Reis, Nori',
+    desc_gunkan_crab: 'Krebsstäbchen, Spicy-Sauce, Reis, Nori',
+    desc_gunkan_shrimp: 'Garnelen, Spicy-Sauce, Sesam, Reis, Nori',
+    desc_gunkan_tuna: 'Thunfisch Tartar, Spicy-Sauce, Reis, Nori',
     ing_phil_classic: 'Norwegischer Lachs (s/s), Frischkäse Cream Cheese, frische Gurke, Sushi-Reis, Nori, Sesamöl',
-    ing_phil_deluxe: 'Doppelter Lachs (s/s), Frischkäse, reife Avocado, Tobiko-Rogen, Reis, Nori',
-    ing_phil_spicy: 'Lachs, Frischkäse, Spicy-Sauce auf Sriracha-Basis, Tobiko, Frühlingszwiebeln, Reis, Nori',
+    ing_phil_deluxe: 'Doppelter Lachs (s/s), Frischkäse, reife Avocado, Reis, Nori',
+    ing_phil_spicy: 'Lachs, Frischkäse, Spicy-Sauce auf Sriracha-Basis, Reis, Nori',
     ing_phil_sesame: 'Lachs, Frischkäse, Gurke, weißer und schwarzer Sesam, Reis, Nori',
     ing_maki_salmon: 'Frischer Lachs (s/s), Sushi-Reis, Nori',
     ing_maki_tuna: 'Tiefgekühlter Thunfisch, Reis, Nori, Wasabi-Paste',
     ing_maki_cucumber: 'Frische Gurke, Sushi-Reis, Nori, weißer Sesam',
-    ing_maki_avocado: 'Reife Avocado, Reis, Nori, Tobiko-Rogen',
-    ing_maki_spicy: 'Lachs, Spicy-Sauce (Sriracha, Mayonnaise), Frühlingszwiebeln, Sesam, Reis, Nori',
-    ing_gunkan_salmon: 'Lachs Tartar, Spicy-Sauce, Frühlingszwiebeln, Reis, Nori',
-    ing_gunkan_crab: 'Krebsstäbchen, Spicy-Sauce, Tobiko-Rogen, Frühlingszwiebeln, Reis, Nori',
-    ing_gunkan_shrimp: 'Garnelen, Spicy-Sauce, Tobiko-Rogen, Sesam, Reis, Nori',
-    ing_gunkan_tuna: 'Thunfisch Tartar, Spicy-Sauce, Frühlingszwiebeln, Reis, Nori',
+    ing_maki_avocado: 'Reife Avocado, Reis, Nori',
+    ing_maki_spicy: 'Lachs, Spicy-Sauce (Sriracha, Mayonnaise), Sesam, Reis, Nori',
+    ing_maki_chuka: 'Chuka (Algen), Spicy-Sauce, Sushi-Reis, Nori',
+    ing_maki_spicy_shrimp: 'Garnele, Spicy-Sauce (Sriracha, Mayonnaise), Sushi-Reis, Nori',
+    ing_maki_ebi: 'Garnele, Sushi-Reis, Nori',
+    ing_gunkan_salmon: 'Lachs Tartar, Spicy-Sauce, Reis, Nori',
+    ing_gunkan_crab: 'Krebsstäbchen, Spicy-Sauce, Reis, Nori',
+    ing_gunkan_shrimp: 'Garnelen, Spicy-Sauce-Rogen, Sesam, Reis, Nori',
+    ing_gunkan_tuna: 'Thunfisch Tartar, Spicy-Sauce, Reis, Nori',
+
+    // Bestellung
+    add_btn: 'Hinzufügen',
+    cart_open: 'Zur Bestellung',
+    order_title: 'Ihre Bestellung',
+    order_pickup_on: 'Abholung · ',
+    order_total: 'Gesamt',
+    extra_title: 'Extras',
+    extra_spicy: 'Spicy-Sauce',
+    order_time: 'Abholzeit',
+    order_contacts: 'Kontakt',
+    ph_name: 'Name',
+    ph_phone: 'Telefon',
+    ph_comment: 'Anmerkung (Allergien, Wünsche)',
+    order_submit: 'Bestellung senden',
+    order_sending: 'Wird gesendet…',
+    order_empty: 'Noch leer — bitte Gerichte auswählen',
+    err_name: 'Bitte Namen angeben',
+    err_phone: 'Bitte Telefonnummer angeben',
+    err_slot: 'Bitte Abholzeit wählen',
+    err_send: 'Senden fehlgeschlagen. Rufen Sie uns an: +49 163 166 7220',
+    success_title: 'Bestellung gesendet',
+    success_text: 'Wir erwarten Sie um {time}. Bei Rückfragen melden wir uns.',
+
+    // Sets
+    set_tokyo_name: 'Set «Tokyo»', set_tokyo_sub: 'Spezialrollen',
+    set_omakase_name: 'Set «Omakase»', set_omakase_sub: 'von allem etwas',
+    set_pcs: 'St.',
+    set_tokyo_items: ['Tokyo Roll','Katsuo Roll','Lachs Maki'],
+    set_omakase_items: ['Philadelphia Klassik','Tokyo Roll','Lachs Maki','Gunkan mit Krebsstäbchen','Gunkan mit Garnelen'],
+    set_hanami_name: 'Set «Hanami»', set_hanami_sub: 'für die Gruppe',
+    set_hanami_items: ['Futomaki Ebi','Philadelphia Klassik','Osaka Roll','Maki Garnele','Gurken Maki','Gunkan mit Lachs','Gunkan mit Garnelen'],
   }
 };
 
-// Маппинг элементов по их ключам
 const elMap = {
   badge: '[data-i18n="badge"]',
+  order_date: '[data-i18n="order_date"]',
   sub: '[data-i18n="sub"]',
   footer_highlight: '[data-i18n="footer_highlight"]',
   footer_text: '[data-i18n="footer_text"]',
 };
 
-// Категории
 const catMap = {
   cat_philadelphia: '[data-i18n="cat_philadelphia"]',
+  cat_futomaki: '[data-i18n="cat_futomaki"]',
   cat_maki: '[data-i18n="cat_maki"]',
   cat_gunkan: '[data-i18n="cat_gunkan"]',
+  cat_author: '[data-i18n="cat_author"]',
+  cat_sets: '[data-i18n="cat_sets"]',
 };
 
-// Данные блюд: [name_key, desc_key, ing_key, [allergen_keys]]
 const dishes = [
-  { name:'name_phil_classic', desc:'desc_phil_classic', ing:'ing_phil_classic', allergens:['allergen_fish','allergen_milk','allergen_sesame','allergen_gluten'] },
-  { name:'name_phil_deluxe',  desc:'desc_phil_deluxe',  ing:'ing_phil_deluxe',  allergens:['allergen_fish','allergen_milk','allergen_roe'] },
-  { name:'name_phil_spicy',   desc:'desc_phil_spicy',   ing:'ing_phil_spicy',   allergens:['allergen_fish','allergen_milk','allergen_roe','allergen_gluten'] },
-  { name:'name_phil_sesame',  desc:'desc_phil_sesame',  ing:'ing_phil_sesame',  allergens:['allergen_fish','allergen_milk','allergen_sesame','allergen_gluten'] },
-  { name:'name_maki_salmon',  desc:'desc_maki_salmon',  ing:'ing_maki_salmon',  allergens:['allergen_fish','allergen_gluten'] },
-  { name:'name_maki_tuna',    desc:'desc_maki_tuna',    ing:'ing_maki_tuna',    allergens:['allergen_fish','allergen_gluten'] },
-  { name:'name_maki_cucumber',desc:'desc_maki_cucumber',ing:'ing_maki_cucumber',allergens:['allergen_sesame','allergen_gluten'] },
-  { name:'name_maki_avocado', desc:'desc_maki_avocado', ing:'ing_maki_avocado', allergens:['allergen_roe','allergen_gluten'] },
-  { name:'name_maki_spicy',   desc:'desc_maki_spicy',   ing:'ing_maki_spicy',   allergens:['allergen_fish','allergen_egg','allergen_sesame','allergen_gluten'] },
-  { name:'name_gunkan_salmon',desc:'desc_gunkan_salmon',ing:'ing_gunkan_salmon',allergens:['allergen_fish','allergen_egg','allergen_gluten'] },
-  { name:'name_gunkan_crab',  desc:'desc_gunkan_crab',  ing:'ing_gunkan_crab',  allergens:['allergen_fish','allergen_roe','allergen_egg','allergen_gluten'] },
-  { name:'name_gunkan_shrimp',desc:'desc_gunkan_shrimp',ing:'ing_gunkan_shrimp',allergens:['allergen_crust','allergen_roe','allergen_sesame','allergen_gluten'] },
-  { name:'name_gunkan_tuna',  desc:'desc_gunkan_tuna',  ing:'ing_gunkan_tuna',  allergens:['allergen_fish','allergen_gluten'] },
+  // Филадельфия
+  { name:'name_phil_classic',      desc:'desc_phil_classic',      ing:'ing_phil_classic',      allergens:['allergen_fish','allergen_milk','allergen_sesame','allergen_gluten'] },
+  { name:'name_phil_spicy',        desc:'desc_phil_spicy',        ing:'ing_phil_spicy',        allergens:['allergen_fish','allergen_milk','allergen_gluten'] },
+  // Авторские
+  { name:'name_author_tokyo',      desc:'desc_author_tokyo',      ing:'ing_author_tokyo',      allergens:['allergen_fish','allergen_milk','allergen_soy','allergen_sesame','allergen_gluten'] },
+  { name:'name_author_osaka',      desc:'desc_author_osaka',      ing:'ing_author_osaka',      allergens:['allergen_crust','allergen_milk','allergen_soy','allergen_sesame','allergen_gluten'] },
+  { name:'name_author_katsuo',     desc:'desc_author_katsuo',     ing:'ing_author_katsuo',     allergens:['allergen_fish','allergen_milk','allergen_sesame','allergen_gluten'] },
+  { name:'name_author_fuji',       desc:'desc_author_fuji',       ing:'ing_author_fuji',       allergens:['allergen_fish','allergen_milk','allergen_egg','allergen_gluten'] },
+  { name:'name_author_salad',      desc:'desc_author_salad',      ing:'ing_author_salad',      allergens:['allergen_fish','allergen_egg','allergen_sesame'] },
+  { name:'name_author_hot',        desc:'desc_author_hot',        ing:'ing_author_hot',        allergens:['allergen_fish','allergen_milk','allergen_egg','allergen_soy','allergen_sesame','allergen_gluten'] },
+  // Футомаки
+  { name:'name_futo_kani',         desc:'desc_futo_kani',         ing:'ing_futo_kani',         allergens:['allergen_fish','allergen_egg','allergen_soy','allergen_sesame','allergen_gluten'] },
+  { name:'name_futo_ebi',          desc:'desc_futo_ebi',          ing:'ing_futo_ebi',          allergens:['allergen_crust','allergen_milk','allergen_soy','allergen_sesame','allergen_gluten'] },
+  { name:'name_futo_spicy',        desc:'desc_futo_spicy',        ing:'ing_futo_spicy',        allergens:['allergen_fish','allergen_egg','allergen_soy','allergen_sesame','allergen_gluten'] },
+  { name:'name_futo_yasai',        desc:'desc_futo_yasai',        ing:'ing_futo_yasai',        allergens:['allergen_soy','allergen_sesame','allergen_gluten'] },
+  // Маки
+  { name:'name_maki_salmon',       desc:'desc_maki_salmon',       ing:'ing_maki_salmon',       allergens:['allergen_fish','allergen_gluten'] },
+  { name:'name_maki_tuna',         desc:'desc_maki_tuna',         ing:'ing_maki_tuna',         allergens:['allergen_fish','allergen_gluten'] },
+  { name:'name_maki_cucumber',     desc:'desc_maki_cucumber',     ing:'ing_maki_cucumber',     allergens:['allergen_sesame','allergen_gluten'] },
+  { name:'name_maki_avocado',      desc:'desc_maki_avocado',      ing:'ing_maki_avocado',      allergens:['allergen_gluten'] },
+  { name:'name_maki_spicy',        desc:'desc_maki_spicy',        ing:'ing_maki_spicy',        allergens:['allergen_fish','allergen_egg','allergen_sesame','allergen_gluten'] },
+  { name:'name_maki_chuka',        desc:'desc_maki_chuka',        ing:'ing_maki_chuka',        allergens:['allergen_egg','allergen_gluten'] },
+  { name:'name_maki_spicy_shrimp', desc:'desc_maki_spicy_shrimp', ing:'ing_maki_spicy_shrimp', allergens:['allergen_crust','allergen_egg','allergen_gluten'] },
+  { name:'name_maki_ebi',          desc:'desc_maki_ebi',          ing:'ing_maki_ebi',          allergens:['allergen_crust','allergen_gluten'] },
+  // Гунканы
+  { name:'name_gunkan_salmon',     desc:'desc_gunkan_salmon',     ing:'ing_gunkan_salmon',     allergens:['allergen_fish','allergen_egg','allergen_gluten'] },
+  { name:'name_gunkan_crab',       desc:'desc_gunkan_crab',       ing:'ing_gunkan_crab',       allergens:['allergen_fish','allergen_egg','allergen_gluten'] },
+  { name:'name_gunkan_shrimp',     desc:'desc_gunkan_shrimp',     ing:'ing_gunkan_shrimp',     allergens:['allergen_crust','allergen_sesame','allergen_gluten'] },
+  { name:'name_gunkan_tuna',       desc:'desc_gunkan_tuna',       ing:'ing_gunkan_tuna',       allergens:['allergen_fish','allergen_gluten'] },
 ];
 
 const tagClassMap = {
@@ -672,6 +2178,7 @@ const tagClassMap = {
   'tag-new': 'tag_new',
   'tag-spicy': 'tag_spicy',
   'tag-unavailable': 'tag_unavailable',
+  'tag-vegan': 'tag_vegan',
 };
 
 const kbjuKeys = ['kcal','prot','fat','carb'];
@@ -693,25 +2200,21 @@ function setLang(lang) {
   document.getElementById('btnDe').classList.toggle('active', lang === 'de');
   updatePill(lang);
 
-  // Простые тексты
   for (const [key, selector] of Object.entries(elMap)) {
     const el = document.querySelector(selector);
     if (el) el.innerHTML = t[key];
   }
 
-  // Категории
   for (const [key, selector] of Object.entries(catMap)) {
     const el = document.querySelector(selector);
     if (el) el.innerHTML = `${t[key][0]}<small>${t[key][1]}</small>`;
   }
 
-  // Блюда
   const wraps = document.querySelectorAll('.menu-item-wrap');
   wraps.forEach((wrap, i) => {
     const d = dishes[i];
     if (!d) return;
 
-    // Название (сохраняем теги)
     const nameEl = wrap.querySelector('.item-name');
     if (nameEl) {
       const tagEl = nameEl.querySelector('.item-tag');
@@ -719,24 +2222,19 @@ function setLang(lang) {
       nameEl.innerHTML = t[d.name] + tagHtml;
     }
 
-    // Описание
     const descEl = wrap.querySelector('.item-desc');
     if (descEl) descEl.textContent = t[d.desc];
 
-    // Состав
     const ingEl = wrap.querySelector('.detail-ingredients');
     if (ingEl) ingEl.textContent = t[d.ing];
 
-    // Заголовки в детали
     const detailTitles = wrap.querySelectorAll('.detail-section-title');
     if (detailTitles[0]) detailTitles[0].textContent = t.detail_ingredients;
     if (detailTitles[1]) detailTitles[1].textContent = t.detail_nutrition;
 
-    // КБЖУ метки
     const labels = wrap.querySelectorAll('.kbju-label');
     labels.forEach((lbl, li) => { if (kbjuKeys[li]) lbl.textContent = t[kbjuKeys[li]]; });
 
-    // Аллергены
     const allergenBox = wrap.querySelector('.detail-allergens');
     if (allergenBox && d.allergens) {
       allergenBox.innerHTML = d.allergens.map(a => `<span class="allergen-tag">${t[a]}</span>`).join('');
@@ -744,20 +2242,608 @@ function setLang(lang) {
   });
 
   document.documentElement.lang = lang;
+
+  // Сеты
+  const setKeys = ['tokyo','omakase','hanami'];
+  const setCards = document.querySelectorAll('.set-card');
+  setCards.forEach((card, i) => {
+    const key = setKeys[i];
+    if (!key) return;
+    const nameEl = card.querySelector('.set-name');
+    const subEl = card.querySelector('.set-sub');
+    if (nameEl) nameEl.textContent = t['set_'+key+'_name'];
+    if (subEl) subEl.textContent = t['set_'+key+'_sub'];
+    const items = card.querySelectorAll('.set-items li');
+    const itemNames = t['set_'+key+'_items'];
+    if (itemNames) {
+      items.forEach((li, j) => {
+        if (!itemNames[j]) return;
+        const pcs = li.querySelector('.set-pcs');
+        const pcsVal = pcs ? pcs.textContent.replace(/шт|St\./g,'').trim() : '';
+        li.innerHTML = itemNames[j] + ' <span class="set-pcs">' + pcsVal + ' ' + t.set_pcs + '</span>';
+      });
+    }
+    const totalEl = card.querySelector('.set-total-pcs');
+    if (totalEl) {
+      const num = totalEl.textContent.replace(/[^\d]/g,'');
+      totalEl.textContent = num + ' ' + t.set_pcs;
+    }
+  });
+
+  document.querySelectorAll('.filter-btn [data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key]) el.textContent = t[key];
+  });
 }
 
-// Инициализация пилюли
-window.addEventListener('load', () => updatePill('ru'));
+window.addEventListener('load', () => { updatePill('ru'); isDark = true; });
 
-// Аккордеон
+(function() {
+  const canvas = document.getElementById('sakura-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, petals = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['#ffb7c5','#ffc8d2','#f9a8b8','#ffe0e8','#ffd6de','#f5c6ce'];
+
+  function createPetal() {
+    return {
+      x: Math.random() * W * 1.2 - W * 0.1,
+      y: -20,
+      r: 3 + Math.random() * 5,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.04,
+      vx: (Math.random() - 0.5) * 1.2,
+      vy: 0.8 + Math.random() * 1.4,
+      sway: Math.random() * 0.8,
+      swayOffset: Math.random() * Math.PI * 2,
+      t: 0,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      opacity: 0.6 + Math.random() * 0.4,
+    };
+  }
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = p.opacity;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.r);
+    ctx.bezierCurveTo(p.r * 0.8, -p.r * 0.8, p.r * 0.8, p.r * 0.8, 0, p.r);
+    ctx.bezierCurveTo(-p.r * 0.8, p.r * 0.8, -p.r * 0.8, -p.r * 0.8, 0, -p.r);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let frame = 0;
+  const totalFrames = 240;
+  let done = false;
+
+  function animate() {
+    if (done) return;
+    ctx.clearRect(0, 0, W, H);
+
+    if (frame < 180 && frame % 3 === 0) {
+      petals.push(createPetal());
+    }
+
+    petals.forEach(p => {
+      p.t += 0.016;
+      p.x += p.vx + Math.sin(p.swayOffset + p.t) * p.sway;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+      if (frame > 120) p.opacity -= 0.004;
+      drawPetal(p);
+    });
+
+    petals = petals.filter(p => p.y < H + 30 && p.opacity > 0);
+
+    frame++;
+    if (frame >= totalFrames + 60 && petals.length === 0) {
+      done = true;
+      canvas.classList.add('done');
+      setTimeout(() => canvas.remove(), 1200);
+      return;
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+const navEl = document.getElementById('sectionNav');
+let navStartX = 0, navStartY = 0;
+navEl.addEventListener('touchstart', e => {
+  navStartX = e.touches[0].clientX;
+  navStartY = e.touches[0].clientY;
+}, { passive: true });
+navEl.addEventListener('touchmove', e => {
+  const dx = Math.abs(e.touches[0].clientX - navStartX);
+  const dy = Math.abs(e.touches[0].clientY - navStartY);
+  if (dy > dx) e.preventDefault();
+}, { passive: false });
+
+const sectionNav = document.getElementById('sectionNav');
+
+function centerNavBtn(btn) {
+  if (!btn || !sectionNav) return;
+  const navW = sectionNav.offsetWidth;
+  const btnLeft = btn.offsetLeft;
+  const btnW = btn.offsetWidth;
+  sectionNav.scrollTo({ left: btnLeft - navW / 2 + btnW / 2, behavior: 'smooth' });
+}
+
+window.addEventListener('scroll', () => {
+  sectionNav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+function scrollToSection(cls) {
+  const el = document.querySelector('.' + cls);
+  if (!el) return;
+  const offset = 60;
+  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top, behavior: 'smooth' });
+  const idx = sectionClasses.indexOf(cls);
+  if (idx >= 0) centerNavBtn(navBtns[idx]);
+}
+
+const sectionClasses = ['cat-philadelphia','cat-author','cat-futomaki','cat-maki','cat-gunkan','cat-sets'];
+const navBtns = document.querySelectorAll('.section-nav-btn');
+
+window.addEventListener('scroll', () => {
+  let current = sectionClasses[0];
+  sectionClasses.forEach(cls => {
+    const el = document.querySelector('.' + cls);
+    if (el && el.getBoundingClientRect().top <= 120) current = cls;
+  });
+  navBtns.forEach((btn, i) => {
+    const isActive = sectionClasses[i] === current;
+    if (isActive && !btn.classList.contains('active')) {
+      navBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      centerNavBtn(btn);
+    }
+  });
+}, { passive: true });
+
+/* ============================================================
+   ЗАКАЗ И САМОВЫВОЗ
+   ------------------------------------------------------------
+   Настройки — единственное место, где надо что-то менять.
+   ============================================================ */
+const ORDER_CONFIG = {
+  // Рекомендуемый способ: свой прокси (Cloudflare Worker), токен бота не виден в коде.
+  // Файл воркера — telegram-worker.js рядом с этим index.html.
+  proxyUrl: 'https://muddy-hill-166d.olezkakryleska.workers.dev/',
+
+  // Запасной вариант для локальных тестов: прямой вызов Telegram API.
+  // ВНИМАНИЕ: токен виден любому, кто откроет исходник страницы.
+  telegram: { botToken: '', chatId: '' },
+
+  // Дополнения, которые клиент может добавить при оформлении.
+  // Чтобы добавить новое — допиши строку и заведи ключ перевода в translations.
+  extras: [
+    { id: 'spicy_sauce', key: 'extra_spicy', price: 0.50 },
+  ],
+
+  pickup: {
+    // День, на который принимаются заказы (совпадает с плашкой в шапке).
+    dayLabel: { ru: 'пятница, 27 марта', de: 'Freitag, 27. März' },
+    // Дата в формате ГГГГ-ММ-ДД. Если это сегодня — прошедшие слоты гасятся.
+    // Пусто — проверка времени не выполняется.
+    dateISO: '',
+    from: '12:00',
+    to: '20:00',
+    stepMin: 30,
+    // За сколько минут до слота перестаём его показывать (если dateISO = сегодня)
+    leadMin: 60,
+  },
+};
+
+const CART_KEY = 'sakura_cart_v1';
+let cart = {};
+let selectedSlot = '';
+
+function tr(key) {
+  return (translations[currentLang] && translations[currentLang][key]) || key;
+}
+
+function money(v) { return v.toFixed(2) + ' €'; }
+
+function parsePrice(text) {
+  const m = (text || '').replace(',', '.').match(/[\d.]+/);
+  return m ? parseFloat(m[0]) : 0;
+}
+
+/* --- Реестр позиций: строится из уже существующей разметки --- */
+const orderItems = [];
+
+document.querySelectorAll('.menu-item-wrap').forEach((wrap, i) => {
+  const d = dishes[i];
+  if (!d || wrap.classList.contains('unavailable')) return;
+  const priceEl = wrap.querySelector('.price-value');
+  const metaEl = wrap.querySelector('.item-meta');
+  orderItems.push({
+    id: d.name,
+    nameKey: d.name,
+    price: parsePrice(priceEl && priceEl.textContent),
+    unit: metaEl ? metaEl.textContent.trim() : '',
+    host: wrap.querySelector('.item-price'),
+  });
+});
+
+document.querySelectorAll('.set-card').forEach((card, i) => {
+  const key = ['tokyo', 'omakase', 'hanami'][i];
+  if (!key) return;
+  const priceEl = card.querySelector('.set-price').cloneNode(true);
+  const old = priceEl.querySelector('.set-price-old');
+  if (old) old.remove();
+  const totalEl = card.querySelector('.set-total-pcs');
+  orderItems.push({
+    id: 'set_' + key,
+    nameKey: 'set_' + key + '_name',
+    price: parsePrice(priceEl.textContent),
+    unit: totalEl ? totalEl.textContent.trim() : '',
+    host: card,
+  });
+});
+
+/* --- Дополнения (соусы и прочее), выбираются только при оформлении --- */
+const extraItems = (ORDER_CONFIG.extras || []).map(e => ({
+  id: 'extra_' + e.id,
+  nameKey: e.key,
+  price: e.price,
+}));
+
+/* --- Кнопки «в заказ» рядом с каждой позицией --- */
+orderItems.forEach(item => {
+  const ctrl = document.createElement('div');
+  ctrl.className = 'add-ctrl';
+  ctrl.dataset.for = item.id;
+  ctrl.addEventListener('click', e => e.stopPropagation());
+  item.host.appendChild(ctrl);
+  item.ctrl = ctrl;
+});
+
+function setQty(id, qty) {
+  if (qty <= 0) delete cart[id];
+  else cart[id] = qty;
+  // убрали последнее блюдо — дополнения без него не имеют смысла
+  if (cartTotals().dishCount === 0) extraItems.forEach(e => delete cart[e.id]);
+  saveCart();
+  renderControls();
+  renderCartBar();
+  if (document.getElementById('orderOverlay').classList.contains('open')) renderOrderLines();
+}
+
+function saveCart() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+}
+
+function loadCart() {
+  try {
+    const raw = localStorage.getItem(CART_KEY);
+    if (raw) cart = JSON.parse(raw) || {};
+  } catch (e) { cart = {}; }
+  // выбрасываем позиции, которых больше нет в меню
+  const known = new Set([...orderItems, ...extraItems].map(i => i.id));
+  Object.keys(cart).forEach(id => { if (!known.has(id)) delete cart[id]; });
+}
+
+function renderControls() {
+  orderItems.forEach(item => {
+    const qty = cart[item.id] || 0;
+    if (qty === 0) {
+      item.ctrl.innerHTML = `<button class="add-btn" type="button">${tr('add_btn')}</button>`;
+      item.ctrl.querySelector('.add-btn').onclick = () => setQty(item.id, 1);
+    } else {
+      item.ctrl.innerHTML =
+        `<div class="qty-ctrl">
+           <button class="qty-btn" type="button" aria-label="−">−</button>
+           <span class="qty-val">${qty}</span>
+           <button class="qty-btn" type="button" aria-label="+">+</button>
+         </div>`;
+      const [minus, plus] = item.ctrl.querySelectorAll('.qty-btn');
+      minus.onclick = () => setQty(item.id, qty - 1);
+      plus.onclick = () => setQty(item.id, qty + 1);
+    }
+  });
+}
+
+function cartTotals() {
+  let dishCount = 0, count = 0, sum = 0;
+  orderItems.forEach(item => {
+    const qty = cart[item.id] || 0;
+    dishCount += qty;
+    count += qty;
+    sum += qty * item.price;
+  });
+  extraItems.forEach(item => {
+    const qty = cart[item.id] || 0;
+    count += qty;
+    sum += qty * item.price;
+  });
+  return { count, sum, dishCount };
+}
+
+function renderCartBar() {
+  const { count, sum, dishCount } = cartTotals();
+  const bar = document.getElementById('cartBar');
+  document.getElementById('cartCount').textContent = '· ' + count;
+  document.getElementById('cartTotal').textContent = money(sum);
+  // соусы сами по себе не заказ — плашку показываем только при наличии блюд
+  bar.classList.toggle('visible', dishCount > 0);
+}
+
+/* --- Слоты самовывоза --- */
+function buildSlots() {
+  const p = ORDER_CONFIG.pickup;
+  const [fh, fm] = p.from.split(':').map(Number);
+  const [th, tm] = p.to.split(':').map(Number);
+  const slots = [];
+  for (let m = fh * 60 + fm; m <= th * 60 + tm; m += p.stepMin) {
+    slots.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
+  }
+
+  let cutoffMin = -1;
+  if (p.dateISO) {
+    const now = new Date();
+    const todayISO = now.getFullYear() + '-' +
+      String(now.getMonth() + 1).padStart(2, '0') + '-' +
+      String(now.getDate()).padStart(2, '0');
+    if (todayISO === p.dateISO) cutoffMin = now.getHours() * 60 + now.getMinutes() + p.leadMin;
+  }
+
+  const grid = document.getElementById('slotGrid');
+  grid.innerHTML = '';
+  slots.forEach(s => {
+    const [h, mm] = s.split(':').map(Number);
+    const past = cutoffMin >= 0 && h * 60 + mm < cutoffMin;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slot-btn' + (s === selectedSlot ? ' active' : '');
+    btn.textContent = s;
+    btn.disabled = past;
+    if (past && s === selectedSlot) selectedSlot = '';
+    btn.onclick = () => {
+      selectedSlot = s;
+      buildSlots();
+      document.getElementById('orderError').textContent = '';
+    };
+    grid.appendChild(btn);
+  });
+}
+
+/* --- Модалка --- */
+function renderExtras() {
+  const box = document.getElementById('orderExtras');
+  box.innerHTML = '';
+  extraItems.forEach(item => {
+    const qty = cart[item.id] || 0;
+    const row = document.createElement('div');
+    row.className = 'order-line';
+    row.innerHTML =
+      `<div>
+         <div class="order-line-name">${tr(item.nameKey)}</div>
+         <div class="order-line-unit">${money(item.price)}</div>
+       </div>
+       <div class="qty-ctrl">
+         <button class="qty-btn" type="button">−</button>
+         <span class="qty-val">${qty}</span>
+         <button class="qty-btn" type="button">+</button>
+       </div>
+       <div class="order-line-sum">${qty ? money(qty * item.price) : '—'}</div>`;
+    const [minus, plus] = row.querySelectorAll('.qty-btn');
+    minus.onclick = () => setQty(item.id, qty - 1);
+    plus.onclick = () => setQty(item.id, qty + 1);
+    box.appendChild(row);
+  });
+}
+
+function renderOrderLines() {
+  const box = document.getElementById('orderLines');
+  const { sum, dishCount } = cartTotals();
+  const totalRow = document.getElementById('orderTotalRow');
+  const submit = document.getElementById('orderSubmit');
+  const extrasBlock = document.getElementById('extrasBlock');
+
+  extrasBlock.style.display = (dishCount > 0 && extraItems.length) ? '' : 'none';
+  if (dishCount > 0) renderExtras();
+
+  if (dishCount === 0) {
+    box.innerHTML = `<div class="order-empty">${tr('order_empty')}</div>`;
+    totalRow.style.display = 'none';
+    submit.disabled = true;
+    return;
+  }
+
+  totalRow.style.display = '';
+  submit.disabled = false;
+  box.innerHTML = '';
+  orderItems.forEach(item => {
+    const qty = cart[item.id] || 0;
+    if (!qty) return;
+    const row = document.createElement('div');
+    row.className = 'order-line';
+    row.innerHTML =
+      `<div>
+         <div class="order-line-name">${tr(item.nameKey)}</div>
+         <div class="order-line-unit">${item.unit} · ${money(item.price)}</div>
+       </div>
+       <div class="qty-ctrl">
+         <button class="qty-btn" type="button">−</button>
+         <span class="qty-val">${qty}</span>
+         <button class="qty-btn" type="button">+</button>
+       </div>
+       <div class="order-line-sum">${money(qty * item.price)}</div>`;
+    const [minus, plus] = row.querySelectorAll('.qty-btn');
+    minus.onclick = () => setQty(item.id, qty - 1);
+    plus.onclick = () => setQty(item.id, qty + 1);
+    box.appendChild(row);
+  });
+
+  document.getElementById('orderTotalValue').textContent = money(sum);
+}
+
+function renderOrderTexts() {
+  const p = ORDER_CONFIG.pickup;
+  document.getElementById('orderPickupDate').textContent =
+    tr('order_pickup_on') + (p.dayLabel[currentLang] || p.dayLabel.ru);
+  document.getElementById('orderName').placeholder = tr('ph_name');
+  document.getElementById('orderPhone').placeholder = tr('ph_phone');
+  document.getElementById('orderComment').placeholder = tr('ph_comment');
+  document.querySelectorAll('#orderOverlay [data-i18n], #cartBar [data-i18n]').forEach(el => {
+    const v = tr(el.dataset.i18n);
+    if (v) el.textContent = v;
+  });
+}
+
+function openOrder() {
+  document.getElementById('orderForm').style.display = '';
+  document.getElementById('orderSuccess').style.display = 'none';
+  document.getElementById('orderError').textContent = '';
+  renderOrderTexts();
+  renderOrderLines();
+  buildSlots();
+  document.getElementById('orderOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOrder() {
+  document.getElementById('orderOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('orderOverlay').addEventListener('click', e => {
+  if (e.target.id === 'orderOverlay') closeOrder();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeOrder();
+});
+
+/* --- Отправка --- */
+function buildOrderText() {
+  const p = ORDER_CONFIG.pickup;
+  const lines = [];
+  lines.push('🍣 НОВЫЙ ЗАКАЗ');
+  lines.push('Самовывоз: ' + p.dayLabel.ru + ', ' + selectedSlot);
+  lines.push('');
+  orderItems.forEach(item => {
+    const qty = cart[item.id] || 0;
+    if (!qty) return;
+    lines.push(`${translations.ru[item.nameKey]} × ${qty} — ${money(qty * item.price)}`);
+  });
+  const extras = extraItems.filter(e => cart[e.id]);
+  if (extras.length) {
+    lines.push('');
+    lines.push('Дополнительно:');
+    extras.forEach(e => {
+      const qty = cart[e.id];
+      lines.push(`${translations.ru[e.nameKey]} × ${qty} — ${money(qty * e.price)}`);
+    });
+  }
+  lines.push('');
+  lines.push('Итого: ' + money(cartTotals().sum));
+  lines.push('');
+  lines.push('Имя: ' + document.getElementById('orderName').value.trim());
+  lines.push('Телефон: ' + document.getElementById('orderPhone').value.trim());
+  const comment = document.getElementById('orderComment').value.trim();
+  if (comment) lines.push('Комментарий: ' + comment);
+  lines.push('Язык страницы: ' + currentLang.toUpperCase());
+  return lines.join('\n');
+}
+
+async function sendToTelegram(text) {
+  if (ORDER_CONFIG.proxyUrl) {
+    const res = await fetch(ORDER_CONFIG.proxyUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    if (!res.ok) throw new Error('proxy ' + res.status);
+    return;
+  }
+
+  const { botToken, chatId } = ORDER_CONFIG.telegram;
+  if (!botToken || !chatId) throw new Error('Telegram не настроен: заполните ORDER_CONFIG');
+
+  const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+  });
+  if (!res.ok) throw new Error('telegram ' + res.status);
+}
+
+async function submitOrder() {
+  const err = document.getElementById('orderError');
+  const nameField = document.getElementById('fieldName');
+  const phoneField = document.getElementById('fieldPhone');
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+
+  nameField.classList.remove('invalid');
+  phoneField.classList.remove('invalid');
+
+  if (!selectedSlot) { err.textContent = tr('err_slot'); return; }
+  if (!name) { err.textContent = tr('err_name'); nameField.classList.add('invalid'); return; }
+  if (phone.replace(/\D/g, '').length < 6) { err.textContent = tr('err_phone'); phoneField.classList.add('invalid'); return; }
+
+  const submit = document.getElementById('orderSubmit');
+  submit.disabled = true;
+  submit.textContent = tr('order_sending');
+  err.textContent = '';
+
+  try {
+    await sendToTelegram(buildOrderText());
+    cart = {};
+    saveCart();
+    renderControls();
+    renderCartBar();
+    document.getElementById('orderForm').style.display = 'none';
+    document.getElementById('orderSuccessText').textContent =
+      tr('success_text').replace('{time}', selectedSlot);
+    document.getElementById('orderSuccess').style.display = '';
+    selectedSlot = '';
+  } catch (e) {
+    console.error(e);
+    err.textContent = tr('err_send');
+  } finally {
+    submit.disabled = false;
+    submit.textContent = tr('order_submit');
+  }
+}
+
+/* --- Перерисовка при смене языка --- */
+const _setLangOriginal = setLang;
+setLang = function (lang) {
+  _setLangOriginal(lang);
+  renderControls();
+  renderOrderTexts();
+  if (document.getElementById('orderOverlay').classList.contains('open')) renderOrderLines();
+};
+
+loadCart();
+renderControls();
+renderCartBar();
+renderOrderTexts();
+
 document.querySelectorAll('.menu-item').forEach(item => {
   item.addEventListener('click', () => {
     const wrap = item.closest('.menu-item-wrap');
+    if (wrap.classList.contains('unavailable')) return;
     const isOpen = wrap.classList.contains('open');
     document.querySelectorAll('.menu-item-wrap.open').forEach(w => w.classList.remove('open'));
     if (!isOpen) {
       wrap.classList.add('open');
-      setTimeout(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+      setTimeout(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     }
   });
 });
